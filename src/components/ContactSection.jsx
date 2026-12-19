@@ -47,7 +47,7 @@ export default function ContactSection() {
       {/* Subtle studio glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-1/2 h-[380px] w-[720px] -translate-x-1/2 rounded-full bg-[#2979FF]/[0.07] blur-[140px]"
+        className="pointer-events-none absolute bottom-0 left-1/2 h-[380px] w-[720px] -translate-x-1/2 rounded-full bg-[#7F011F]/[0.07] blur-[140px]"
       />
 
       {/* The panel tips up out of perspective as it scrolls into view */}
@@ -61,9 +61,9 @@ export default function ContactSection() {
           <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
             {/* Left Heading, Email & Phone Actions */}
             <div className="lg:col-span-7">
-              <div className="mb-4 inline-flex items-center gap-2 font-mono text-xs tracking-[0.22em] text-[#5393FF] uppercase">
+              <div className="mb-4 inline-flex items-center gap-2 font-mono text-xs tracking-[0.22em] text-[#F5EBD0] uppercase">
                 <Send className="h-3.5 w-3.5" />
-                <span>04 // LET&apos;S COLLABORATE</span>
+                <span>05 // LET&apos;S COLLABORATE</span>
               </div>
 
               <WeightText
@@ -71,7 +71,7 @@ export default function ContactSection() {
                 text="HAVE A PROJECT IN MIND?"
                 reach={160}
                 stroke={1.6}
-                className="font-display text-4xl leading-[0.98] font-extrabold tracking-tight text-white sm:text-6xl"
+                className="font-display text-4xl leading-[0.98] font-extrabold tracking-tight text-[#F5EBD0] sm:text-6xl"
               />
 
               <ScrollWords
@@ -91,7 +91,7 @@ export default function ContactSection() {
                     <Magnetic strength={0.2}>
                       <a
                         href={`mailto:${PROFILE_INFO.email}`}
-                        className="btn-shine inline-flex items-center gap-3 rounded-sm bg-[#2979FF] px-6 py-4 font-mono text-xs font-semibold tracking-[0.16em] text-white uppercase transition-all duration-300 hover:bg-[#3B86FF] hover:shadow-[0_0_32px_rgba(41,121,255,0.45)] sm:px-8"
+                        className="btn-shine inline-flex items-center gap-3 rounded-sm bg-[#7F011F] px-6 py-4 font-mono text-xs font-semibold tracking-[0.16em] text-[#F5EBD0] uppercase transition-all duration-300 hover:shadow-[0_0_32px_rgba(127,1,31,0.45)] sm:px-8"
                       >
                         <Mail className="h-4 w-4" />
                         <span>Email Surya Badri</span>
@@ -101,9 +101,9 @@ export default function ContactSection() {
 
                     <a
                       href={`tel:${PROFILE_INFO.phone}`}
-                      className="group inline-flex items-center gap-2.5 rounded-sm border border-white/15 bg-white/[0.03] px-5 py-4 font-mono text-xs tracking-[0.14em] text-zinc-100 transition-all duration-200 hover:border-[#2979FF] hover:bg-[#2979FF]/10 hover:text-white"
+                      className="group inline-flex items-center gap-2.5 rounded-sm border border-white/15 bg-white/[0.03] px-5 py-4 font-mono text-xs tracking-[0.14em] text-zinc-100 transition-all duration-200 hover:border-[#7F011F] hover:bg-[#7F011F]/10 hover:text-[#F5EBD0]"
                     >
-                      <Phone className="h-4 w-4 text-[#5393FF] transition-transform duration-200 group-hover:scale-110" />
+                      <Phone className="h-4 w-4 text-[#F5EBD0] transition-transform duration-200 group-hover:scale-110" />
                       <span>{PROFILE_INFO.phone}</span>
                     </a>
                   </div>
@@ -113,7 +113,7 @@ export default function ContactSection() {
                 <div className="flex flex-wrap items-center gap-3 pt-1">
                   <a
                     href={`mailto:${PROFILE_INFO.email}`}
-                    className="font-mono text-xs tracking-[0.06em] text-zinc-300 underline decoration-white/20 underline-offset-4 transition-colors hover:text-[#5393FF] hover:decoration-[#5393FF] sm:text-sm"
+                    className="font-mono text-xs tracking-[0.06em] text-zinc-300 underline decoration-white/20 underline-offset-4 transition-colors hover:text-[#F5EBD0] hover:decoration-[#7F011F] sm:text-sm"
                   >
                     {PROFILE_INFO.email}
                   </a>
@@ -122,7 +122,7 @@ export default function ContactSection() {
                     type="button"
                     onClick={handleCopyEmail}
                     aria-label="Copy email address"
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-sm border border-white/12 bg-white/[0.02] px-2.5 py-1.5 font-mono text-[11px] tracking-[0.08em] text-zinc-300 transition-colors hover:border-[#2979FF] hover:text-white"
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-sm border border-white/12 bg-white/[0.02] px-2.5 py-1.5 font-mono text-[11px] tracking-[0.08em] text-zinc-300 transition-colors hover:border-[#7F011F] hover:text-[#F5EBD0]"
                   >
                     <AnimatePresence mode="wait" initial={false}>
                       <motion.span
@@ -140,7 +140,7 @@ export default function ContactSection() {
                           </>
                         ) : (
                           <>
-                            <Copy className="h-3.5 w-3.5 text-[#5393FF]" />
+                            <Copy className="h-3.5 w-3.5 text-[#F5EBD0]" />
                             <span>Copy</span>
                           </>
                         )}
@@ -198,12 +198,12 @@ export default function ContactSection() {
                           href={social.url}
                           target="_blank"
                           rel="noreferrer noopener"
-                          className="group flex items-center justify-between rounded-sm border border-white/12 bg-[#08080A] px-4 py-3.5 transition-colors duration-200 hover:border-[#2979FF]/70 hover:bg-[#2979FF]/[0.08] hover:shadow-[0_10px_28px_rgba(41,121,255,0.14)]"
+                          className="group flex items-center justify-between rounded-sm border border-white/12 bg-[#08080A] px-4 py-3.5 transition-colors duration-200 hover:border-[#7F011F]/70 hover:bg-[#7F011F]/[0.08] hover:shadow-[0_10px_28px_rgba(127,1,31,0.14)]"
                         >
                           <div className="flex items-center gap-3.5">
-                            <Icon className="h-4 w-4 text-[#5393FF] transition-transform duration-200 group-hover:scale-110" />
+                            <Icon className="h-4 w-4 text-[#F5EBD0] transition-transform duration-200 group-hover:scale-110" />
                             <div>
-                              <p className="font-display text-sm font-bold text-white">
+                              <p className="font-display text-sm font-bold text-[#F5EBD0]">
                                 {social.label}
                               </p>
                               <p className="font-mono text-[11px] text-zinc-400">
@@ -212,7 +212,7 @@ export default function ContactSection() {
                             </div>
                           </div>
 
-                          <ArrowUpRight className="h-4 w-4 text-zinc-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
+                          <ArrowUpRight className="h-4 w-4 text-zinc-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#F5EBD0]" />
                         </BubbleTile>
                       )}
                     </BlurReveal>

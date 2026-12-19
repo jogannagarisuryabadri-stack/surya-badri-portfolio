@@ -69,15 +69,15 @@ export default function VideoModal({ project, onClose, onNavigate, hasPrev, hasN
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
                   {project.number && (
-                    <span className="rounded-xs border border-[#2979FF]/40 bg-[#2979FF]/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold tracking-[0.14em] text-[#7FB0FF]">
+                    <span className="rounded-xs border border-[#7F011F]/40 bg-[#7F011F]/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold tracking-[0.14em] text-[#F5EBD0]">
                       NO. {project.number}
                     </span>
                   )}
-                  <span className="truncate font-mono text-[10px] tracking-[0.22em] text-[#5393FF] uppercase sm:text-[11px]">
+                  <span className="truncate font-mono text-[10px] tracking-[0.22em] text-[#F5EBD0] uppercase sm:text-[11px]">
                     {project.category}
                   </span>
                 </div>
-                <h3 className="mt-1 truncate font-display text-base font-bold text-white sm:text-xl">
+                <h3 className="mt-1 truncate font-display text-base font-bold text-[#F5EBD0] sm:text-xl">
                   {project.title}
                 </h3>
               </div>
@@ -86,7 +86,7 @@ export default function VideoModal({ project, onClose, onNavigate, hasPrev, hasN
                 type="button"
                 onClick={onClose}
                 aria-label="Close video player"
-                className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-sm border border-white/15 bg-white/[0.04] px-3 font-mono text-xs text-zinc-300 transition-colors hover:border-[#2979FF] hover:text-white"
+                className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-sm border border-white/15 bg-white/[0.04] px-3 font-mono text-xs text-zinc-300 transition-colors hover:border-[#7F011F] hover:text-[#F5EBD0]"
               >
                 <X className="h-4 w-4" />
                 <span className="hidden sm:inline">Close</span>
@@ -94,7 +94,10 @@ export default function VideoModal({ project, onClose, onNavigate, hasPrev, hasN
             </div>
 
             {/* Immersive Centered Video Stage */}
-            <div className="flex min-h-0 flex-1 items-center justify-center bg-[#040406] p-2 sm:p-5">
+            <div
+              className="flex min-h-0 flex-1 items-center justify-center bg-[#040406] p-2 sm:p-5"
+              style={{ containerType: 'size' }}
+            >
               <CustomVideoPlayer
                 videoUrl={project.videoUrl}
                 posterUrl={project.thumbnail}
@@ -113,13 +116,13 @@ export default function VideoModal({ project, onClose, onNavigate, hasPrev, hasN
                 </span>
                 {project.duration && (
                   <span className="inline-flex items-center gap-1.5 font-mono">
-                    <Clock className="h-3.5 w-3.5 text-[#2979FF]" />
+                    <Clock className="h-3.5 w-3.5 text-[#F5EBD0]" />
                     {project.duration}
                   </span>
                 )}
                 {project.software?.length > 0 && (
                   <span className="inline-flex items-center gap-1.5 font-mono">
-                    <Layers className="h-3.5 w-3.5 text-[#2979FF]" />
+                    <Layers className="h-3.5 w-3.5 text-[#F5EBD0]" />
                     {project.software.join(' · ')}
                   </span>
                 )}
@@ -132,7 +135,7 @@ export default function VideoModal({ project, onClose, onNavigate, hasPrev, hasN
                     disabled={!hasPrev}
                     onClick={() => onNavigate('prev')}
                     aria-label="Previous project"
-                    className="inline-flex cursor-pointer items-center gap-1 rounded-sm border border-white/15 px-3 py-2 font-mono text-xs text-zinc-200 transition-colors hover:border-[#2979FF] disabled:cursor-not-allowed disabled:opacity-35"
+                    className="inline-flex cursor-pointer items-center gap-1 rounded-sm border border-white/15 px-3 py-2 font-mono text-xs text-zinc-200 transition-colors hover:border-[#7F011F] disabled:cursor-not-allowed disabled:opacity-35"
                   >
                     <ChevronLeft className="h-4 w-4" />
                     <span>Prev</span>
@@ -142,7 +145,7 @@ export default function VideoModal({ project, onClose, onNavigate, hasPrev, hasN
                     disabled={!hasNext}
                     onClick={() => onNavigate('next')}
                     aria-label="Next project"
-                    className="inline-flex cursor-pointer items-center gap-1 rounded-sm border border-white/15 px-3 py-2 font-mono text-xs text-zinc-200 transition-colors hover:border-[#2979FF] disabled:cursor-not-allowed disabled:opacity-35"
+                    className="inline-flex cursor-pointer items-center gap-1 rounded-sm border border-white/15 px-3 py-2 font-mono text-xs text-zinc-200 transition-colors hover:border-[#7F011F] disabled:cursor-not-allowed disabled:opacity-35"
                   >
                     <span>Next</span>
                     <ChevronRight className="h-4 w-4" />

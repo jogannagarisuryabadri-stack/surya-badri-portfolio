@@ -6,8 +6,8 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
     watch: {
-      // Prevent Windows EBUSY file-lock crashes when copying media files into public/
-      ignored: ['**/public/**'],
+      // Avoid watching large local videos while still detecting new public images.
+      ignored: ['**/public/videos/**'],
     },
   },
 })

@@ -20,13 +20,15 @@
 
 export const PROFILE_INFO = {
   name: 'SURYA BADRI',
+  heroTitle: 'BADRI & NITHESH',
+  brandName: 'Nithesh17.fx',
   displayName: 'Surya Badri',
   profession: 'Freelance Video Editor',
-  heroSubtitle: 'FREELANCE VIDEO EDITOR & VISUAL STORYTELLER',
+  heroSubtitle: 'FREELANCE VIDEO EDITORS & VISUAL STORYTELLERS',
   tagline: 'Crafting Stories Through Motion.',
   heroSupportingText:
-    'Transforming raw footage into engaging visual experiences through creative editing, motion graphics and storytelling.',
-  experience: '3+ Years Experience',
+    "We're two brothers united by a passion for video editing. Together, we turn raw footage into stories through creative cuts, motion graphics and visual storytelling.",
+  experience: '4+ Years Experience',
   experienceShort: '3+ Years',
   email: 'jogannagarisuryabadri@gmail.com',
   phone: '9032445088',
@@ -440,27 +442,96 @@ export const PORTFOLIO_CATEGORIES = [
   },
 ];
 
+const EDITING_SPECIALTIES = [
+  'Event Highlights',
+  'Motion Graphics & Title Cards',
+  'Promotional Content',
+  'Short-Form Reels & Shorts',
+  'Gaming & IRL Storytelling',
+  'Color & Sound Design',
+];
+
 export const ABOUT_DATA = {
   eyebrow: '02 // BEHIND THE EDIT',
   heading: 'BEHIND THE EDIT',
-  imageUrl: '/images/MYpic.jpeg',
-  paragraphs: [
-    "I'm Surya Badri, a freelance video editor with over 3 years of experience creating engaging visual content. I specialize in video editing, motion graphics, event highlights, promotional content and short-form videos.",
-    'I enjoy transforming raw footage into compelling stories through creative editing, timing, transitions and visual storytelling.',
+  profiles: [
+    {
+      id: 'surya-badri',
+      name: PROFILE_INFO.name,
+      imageUrl: '/images/surya-badri.jpg',
+      imagePosition: '75% 50%',
+      experience: PROFILE_INFO.experienceShort,
+      paragraphs: [
+        "I'm Surya Badri, a freelance video editor with over 3 years of experience creating engaging visual content. I specialize in video editing, motion graphics, event highlights, promotional content and short-form videos.",
+        'I enjoy transforming raw footage into compelling stories through creative editing, timing, transitions and visual storytelling.',
+      ],
+      highlights: [
+        { label: 'Experience', value: '3+ Years' },
+        { label: 'Primary Craft', value: 'Editing & Motion' },
+        { label: 'Software', value: 'Ae & Pr' },
+      ],
+      specialties: EDITING_SPECIALTIES,
+      inquiry: {
+        type: 'email',
+        value: PROFILE_INFO.email,
+        url: `mailto:${PROFILE_INFO.email}?subject=Project%20Inquiry%20%E2%80%94%20Surya%20Badri`,
+        action: 'Get In Touch',
+      },
+    },
+    {
+      id: 'surya-nithesh',
+      name: 'SURYA NITHESH',
+      imageUrl: '/images/surya-nithesh.jpg',
+      imagePosition: '45% 50%',
+      experience: '4+ Years',
+      paragraphs: [
+        "I'm Surya Nithesh, a freelance video editor with over 4 years of experience creating engaging visual content. I specialize in video editing, motion graphics, event highlights, promotional content and short-form videos.",
+        'I enjoy bringing stories to life through creative editing, thoughtful pacing, transitions and visual storytelling.',
+      ],
+      highlights: [
+        { label: 'Experience', value: '4+ Years' },
+        { label: 'Primary Craft', value: 'Editing & Motion' },
+        { label: 'Software', value: 'Ae & Pr' },
+      ],
+      specialties: EDITING_SPECIALTIES,
+      inquiry: {
+        type: 'instagram',
+        value: '@nithesh17.fx',
+        url: 'https://www.instagram.com/nithesh17.fx?lqvp=NjRucGxyaG95d3lm&utm_source=qr',
+        action: 'Message on Instagram',
+      },
+    },
   ],
-  highlights: [
-    { label: 'Experience', value: '3+ Years' },
-    { label: 'Primary Craft', value: 'Editing & Motion' },
-    { label: 'Software', value: 'Ae & Pr' },
-  ],
-  specialties: [
-    'Event Highlights',
-    'Motion Graphics & Title Cards',
-    'Promotional Content',
-    'Short-Form Reels & Shorts',
-    'Gaming & IRL Storytelling',
-    'Color & Sound Design',
-  ],
+};
+
+export const REVIEWS_DATA = {
+  eyebrow: '04 // COMMUNITY VOICES',
+  heading: 'WORDS FROM THE COMMUNITY',
+  subheading: 'A few of the comments and reactions shared on our edits.',
+  images: [
+    [876, 248, 'Comment: Great work bro.'],
+    [867, 243, 'Comment: W Edit.'],
+    [858, 248, 'Comment: Cool.'],
+    [833, 235, 'Comment: W Edit.'],
+    [681, 222, 'Comment praising the edit with surprised and fire emojis.'],
+    [872, 227, 'Comment: Attention span cooked.'],
+    [848, 251, 'Comment: You killed it.'],
+    [913, 227, 'Comment: Lit.'],
+    [894, 226, 'Comment with heart and fire emojis.'],
+    [961, 254, 'Comment with an enthusiastic rating and skull emojis.'],
+    [900, 229, 'Comment: Super animations bro.'],
+    [939, 220, 'Comment: Awesome Nithesh, just keep goin.'],
+    [844, 215, 'Comment with a fire emoji.'],
+    [926, 251, 'Comment: Great edit brother, all the best.'],
+    [817, 219, 'Comment: Mind blowing bro.'],
+    [886, 233, "Comment: It's like Mr.Beast Edit."],
+    [867, 251, 'Comment: 7/10, Damm edit.'],
+  ].map(([width, height, alt], index) => ({
+    imageUrl: `/images/reviews/review-${String(index + 1).padStart(2, '0')}.jpg`,
+    width,
+    height,
+    alt,
+  })),
 };
 
 export const SKILLS_DATA = {
@@ -482,7 +553,7 @@ export const SKILLS_DATA = {
         'Visual Effects & Compositing',
         'Custom Transitions & Lower Thirds',
       ],
-      accentColor: '#2979FF',
+      accentColor: '#7F011F',
     },
     {
       id: 'premiere-pro',
@@ -497,7 +568,7 @@ export const SKILLS_DATA = {
         'Dialogue Cleanup, SFX & Audio Mixing',
         'High-Retention Short & Long-Form Cuts',
       ],
-      accentColor: '#5393FF',
+      accentColor: '#7F011F',
     },
   ],
 };

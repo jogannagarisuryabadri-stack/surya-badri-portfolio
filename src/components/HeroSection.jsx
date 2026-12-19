@@ -198,14 +198,14 @@ export default function HeroSection({
       {/* Real-time WebGL particle terrain */}
       <ParticleField className="hero-field-mask pointer-events-none absolute inset-x-0 top-0 h-[100svh] lg:h-full" />
 
-      {/* Architectural grid & ambient electric-blue studio aura */}
+      {/* Architectural grid & ambient studio aura */}
       <motion.div
         style={{ y: gridY }}
         className="studio-grid pointer-events-none absolute inset-0 opacity-40"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-[#2979FF]/[0.08] blur-[140px]"
+        className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-[#7F011F]/[0.08] blur-[140px]"
       />
 
       <motion.div
@@ -232,8 +232,8 @@ export default function HeroSection({
               className="mb-5 inline-flex items-center gap-2.5 rounded-sm border border-white/10 bg-white/[0.03] px-3 py-1.5 backdrop-blur-sm"
             >
               <span className="relative flex h-1.5 w-1.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#2979FF] opacity-60" />
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#2979FF]" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#7F011F] opacity-60" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#7F011F]" />
               </span>
               <span className="font-mono text-[11px] tracking-[0.22em] text-zinc-300 uppercase">
                 {PROFILE_INFO.tagline}
@@ -241,9 +241,9 @@ export default function HeroSection({
             </motion.div>
 
             {/* Oversized Hero Heading — letters flip up in 3D, then thicken under the pointer */}
-            <h1 className="font-display text-5xl leading-[0.94] font-extrabold tracking-tight text-white sm:text-7xl xl:text-[5.5rem]">
+            <h1 className="font-sans text-[clamp(1.5rem,8.5vw,4.5rem)] leading-[1.05] font-bold tracking-tight whitespace-nowrap text-left text-[#F5EBD0] lg:text-[clamp(2rem,4.5vw,4.5rem)]">
               <WeightText
-                text={PROFILE_INFO.name}
+                text={PROFILE_INFO.heroTitle}
                 reach={180}
                 stroke={1.8}
                 reveal={introReady}
@@ -258,7 +258,7 @@ export default function HeroSection({
               custom={3}
               initial="hidden"
               animate={introState}
-              className="mt-4 font-mono text-xs tracking-[0.24em] text-[#5393FF] uppercase [text-shadow:0_0_14px_#080808,0_0_4px_#080808] sm:text-sm"
+              className="mt-4 font-mono text-xs tracking-[0.24em] text-[#F5EBD0] uppercase [text-shadow:0_0_14px_#080808,0_0_4px_#080808] sm:text-sm"
             >
               {PROFILE_INFO.heroSubtitle}
             </motion.p>
@@ -282,16 +282,16 @@ export default function HeroSection({
               animate={introState}
               className="mt-8 flex flex-wrap items-center gap-3"
             >
-              <span className="inline-flex items-center gap-2 rounded-sm border border-white/12 bg-white/[0.03] px-3.5 py-2 font-mono text-xs text-zinc-200 backdrop-blur-sm transition-colors duration-300 hover:border-[#2979FF]/50">
-                <Clock className="h-3.5 w-3.5 text-[#2979FF]" />
+              <span className="inline-flex items-center gap-2 rounded-sm border border-white/12 bg-white/[0.03] px-3.5 py-2 font-mono text-xs text-zinc-200 backdrop-blur-sm transition-colors duration-300 hover:border-[#7F011F]/50">
+                <Clock className="h-3.5 w-3.5 text-[#F5EBD0]" />
                 {PROFILE_INFO.experience}
               </span>
-              <span className="inline-flex items-center gap-2 rounded-sm border border-white/12 bg-white/[0.03] px-3.5 py-2 font-mono text-xs text-zinc-200 backdrop-blur-sm transition-colors duration-300 hover:border-[#2979FF]/50">
-                <Sparkles className="h-3.5 w-3.5 text-[#2979FF]" />
+              <span className="inline-flex items-center gap-2 rounded-sm border border-white/12 bg-white/[0.03] px-3.5 py-2 font-mono text-xs text-zinc-200 backdrop-blur-sm transition-colors duration-300 hover:border-[#7F011F]/50">
+                <Sparkles className="h-3.5 w-3.5 text-[#F5EBD0]" />
                 Adobe After Effects
               </span>
-              <span className="inline-flex items-center gap-2 rounded-sm border border-white/12 bg-white/[0.03] px-3.5 py-2 font-mono text-xs text-zinc-200 backdrop-blur-sm transition-colors duration-300 hover:border-[#2979FF]/50">
-                <Layers className="h-3.5 w-3.5 text-[#2979FF]" />
+              <span className="inline-flex items-center gap-2 rounded-sm border border-white/12 bg-white/[0.03] px-3.5 py-2 font-mono text-xs text-zinc-200 backdrop-blur-sm transition-colors duration-300 hover:border-[#7F011F]/50">
+                <Layers className="h-3.5 w-3.5 text-[#F5EBD0]" />
                 Adobe Premiere Pro
               </span>
             </motion.div>
@@ -308,7 +308,7 @@ export default function HeroSection({
                 <button
                   type="button"
                   onClick={() => scrollToTarget('#work')}
-                  className="btn-shine group inline-flex cursor-pointer items-center gap-2.5 rounded-sm bg-[#2979FF] px-7 py-3.5 font-mono text-xs font-semibold tracking-[0.18em] text-white uppercase transition-all duration-300 hover:bg-[#3B86FF] hover:shadow-[0_0_32px_rgba(41,121,255,0.45)]"
+                  className="btn-shine group inline-flex cursor-pointer items-center gap-2.5 rounded-sm bg-[#7F011F] px-7 py-3.5 font-mono text-xs font-semibold tracking-[0.18em] text-[#F5EBD0] uppercase transition-all duration-300 hover:shadow-[0_0_32px_rgba(127,1,31,0.45)]"
                 >
                   <span>EXPLORE MY WORK</span>
                   <ArrowDownRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
@@ -319,9 +319,9 @@ export default function HeroSection({
                 <button
                   type="button"
                   onClick={() => scrollToTarget('#contact')}
-                  className="inline-flex cursor-pointer items-center gap-2.5 rounded-sm border border-white/20 bg-white/[0.02] px-7 py-3.5 font-mono text-xs font-semibold tracking-[0.18em] text-white uppercase backdrop-blur-sm transition-all duration-300 hover:border-[#2979FF] hover:bg-white/[0.06]"
+                  className="inline-flex cursor-pointer items-center gap-2.5 rounded-sm border border-white/20 bg-white/[0.02] px-7 py-3.5 font-mono text-xs font-semibold tracking-[0.18em] text-[#F5EBD0] uppercase backdrop-blur-sm transition-all duration-300 hover:border-[#7F011F] hover:bg-white/[0.06]"
                 >
-                  <Mail className="h-4 w-4 text-[#5393FF]" />
+                  <Mail className="h-4 w-4 text-[#F5EBD0]" />
                   <span>LET&apos;S CONNECT</span>
                 </button>
               </Magnetic>
@@ -339,10 +339,10 @@ export default function HeroSection({
             {totalReels > 0 && (
               <div className="flex w-full max-w-[315px] flex-col items-center sm:max-w-[350px] lg:max-w-[min(360px,38vh)] xl:max-w-[min(395px,40vh)]">
                 {/* Top Label + Counter */}
-                <div className="mb-3.5 flex w-full items-center justify-between px-1">
+                <div className="mb-3.5 flex w-full min-w-[260px] items-center justify-between gap-3 px-1">
                   <div className="flex items-center gap-2">
-                    <Film className="h-3.5 w-3.5 text-[#2979FF]" />
-                    <span className="font-mono text-xs font-semibold tracking-[0.22em] text-white uppercase">
+                    <Film className="h-3.5 w-3.5 shrink-0 text-[#F5EBD0]" />
+                    <span className="font-mono text-xs font-semibold tracking-[0.22em] whitespace-nowrap text-[#F5EBD0] uppercase">
                       FEATURED REELS
                     </span>
                   </div>
@@ -351,7 +351,7 @@ export default function HeroSection({
                   </span>
                   <span
                     aria-hidden="true"
-                    className="inline-flex items-center gap-1 rounded-sm border border-[#2979FF]/35 bg-[#2979FF]/10 px-2.5 py-1 font-mono text-xs font-medium tracking-[0.14em] text-[#7FB0FF]"
+                    className="inline-flex shrink-0 items-center gap-1 rounded-sm border border-[#7F011F]/35 bg-[#7F011F]/10 px-2.5 py-1 font-mono text-xs font-medium tracking-[0.14em] whitespace-nowrap text-[#F5EBD0]"
                   >
                     <span className="relative inline-flex overflow-hidden">
                       <AnimatePresence mode="popLayout" initial={false} custom={direction}>
@@ -377,7 +377,7 @@ export default function HeroSection({
                 <div className="relative w-full px-3 py-2" style={{ perspective: STAGE_PERSPECTIVE }}>
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute -inset-4 rounded-2xl bg-[#2979FF]/15 blur-2xl"
+                    className="pointer-events-none absolute -inset-4 rounded-2xl bg-[#7F011F]/15 blur-2xl"
                   />
 
                   <motion.div
@@ -420,13 +420,13 @@ export default function HeroSection({
                           animate={getSlot(offset)}
                           transition={CARD_TRANSITION}
                           style={{ transformStyle: 'preserve-3d' }}
-                          className="group/card absolute inset-0 block cursor-pointer rounded-md text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2979FF]"
+                          className="group/card absolute inset-0 block cursor-pointer rounded-md text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5EBD0]"
                         >
                           {/* Thumbnail plane */}
                           <span
                             className={`absolute inset-0 overflow-hidden rounded-md border bg-[#08080A] transition-[border-color,box-shadow] duration-500 ${
                               isActive
-                                ? 'border-white/20 shadow-[0_40px_100px_rgba(0,0,0,0.9),0_0_40px_rgba(41,121,255,0.18)]'
+                                ? 'border-white/20 shadow-[0_40px_100px_rgba(0,0,0,0.9),0_0_40px_rgba(127,1,31,0.18)]'
                                 : 'border-white/10 shadow-[0_24px_60px_rgba(0,0,0,0.75)]'
                             }`}
                           >
@@ -453,15 +453,15 @@ export default function HeroSection({
                             style={{ transform: LAYER_TRANSFORM }}
                           >
                             {/* Motion-Graphics Viewfinder Brackets */}
-                            <span className="absolute top-3.5 left-3.5 h-3.5 w-3.5 border-t border-l border-[#5393FF]/70" />
-                            <span className="absolute top-3.5 right-3.5 h-3.5 w-3.5 border-t border-r border-[#5393FF]/70" />
-                            <span className="absolute bottom-3.5 left-3.5 h-3.5 w-3.5 border-b border-l border-[#5393FF]/70" />
-                            <span className="absolute right-3.5 bottom-3.5 h-3.5 w-3.5 border-r border-b border-[#5393FF]/70" />
+                            <span className="absolute top-3.5 left-3.5 h-3.5 w-3.5 border-t border-l border-[#7F011F]/70" />
+                            <span className="absolute top-3.5 right-3.5 h-3.5 w-3.5 border-t border-r border-[#7F011F]/70" />
+                            <span className="absolute bottom-3.5 left-3.5 h-3.5 w-3.5 border-b border-l border-[#7F011F]/70" />
+                            <span className="absolute right-3.5 bottom-3.5 h-3.5 w-3.5 border-r border-b border-[#7F011F]/70" />
 
                             {/* Top Metadata Strip */}
                             <span className="absolute top-4 right-4 left-4 flex items-center justify-between gap-2">
                               <span className="inline-flex items-center gap-1.5 rounded-sm border border-white/15 bg-[#080808]/80 px-2.5 py-1 font-mono text-[10px] tracking-[0.18em] text-zinc-200 uppercase backdrop-blur-md">
-                                <span className="h-1.5 w-1.5 rounded-full bg-[#2979FF]" />
+                                <span className="h-1.5 w-1.5 rounded-full bg-[#7F011F]" />
                                 9:16 REEL
                               </span>
                               <span className="rounded-sm border border-white/15 bg-[#080808]/80 px-2.5 py-1 font-mono text-[10px] tracking-[0.12em] text-zinc-300 backdrop-blur-md">
@@ -471,17 +471,17 @@ export default function HeroSection({
 
                             {/* Center Play Trigger */}
                             <span className="absolute inset-0 flex items-center justify-center">
-                              <span className="flex h-16 w-16 items-center justify-center rounded-full border border-white/30 bg-[#080808]/75 text-white shadow-[0_0_36px_rgba(41,121,255,0.4)] backdrop-blur-md transition-all duration-300 group-hover/card:scale-110 group-hover/card:border-[#2979FF] group-hover/card:bg-[#2979FF] sm:h-20 sm:w-20">
+                              <span className="flex h-16 w-16 items-center justify-center rounded-full border border-white/30 bg-[#080808]/75 text-[#F5EBD0] shadow-[0_0_36px_rgba(127,1,31,0.4)] backdrop-blur-md transition-all duration-300 group-hover/card:scale-110 group-hover/card:border-[#7F011F] group-hover/card:bg-[#7F011F] sm:h-20 sm:w-20">
                                 <Play className="ml-0.5 h-7 w-7 fill-current" />
                               </span>
                             </span>
 
                             {/* Bottom Title Overlay */}
                             <span className="absolute right-4 bottom-4 left-4 block">
-                              <span className="block font-mono text-[10px] tracking-[0.2em] text-[#7FB0FF] uppercase">
+                              <span className="block font-mono text-[10px] tracking-[0.2em] text-[#F5EBD0] uppercase">
                                 Click To Play
                               </span>
-                              <span className="mt-0.5 block font-display text-base leading-snug font-bold text-white sm:text-lg">
+                              <span className="mt-0.5 block font-display text-base leading-snug font-bold text-[#F5EBD0] sm:text-lg">
                                 {reel.title}
                               </span>
                             </span>
@@ -498,7 +498,7 @@ export default function HeroSection({
                     type="button"
                     onClick={() => handleStep(-1)}
                     aria-label="Previous reel"
-                    className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-sm border border-white/15 bg-white/[0.03] text-zinc-200 transition-colors hover:border-[#2979FF] hover:bg-[#2979FF]/20 hover:text-white"
+                    className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-sm border border-white/15 bg-white/[0.03] text-zinc-200 transition-colors hover:border-[#7F011F] hover:bg-[#7F011F]/20 hover:text-[#F5EBD0]"
                   >
                     <ChevronLeft className="h-5 w-5" />
                   </button>
@@ -521,7 +521,7 @@ export default function HeroSection({
                           onClick={() => handleJumpTo(idx)}
                           className={`h-1.5 cursor-pointer rounded-full transition-all duration-300 ${
                             isActive
-                              ? 'w-5 bg-[#2979FF] shadow-[0_0_10px_rgba(41,121,255,0.6)]'
+                              ? 'w-5 bg-[#7F011F] shadow-[0_0_10px_rgba(127,1,31,0.6)]'
                               : 'w-1.5 bg-white/25 hover:bg-white/50'
                           }`}
                         />
@@ -533,7 +533,7 @@ export default function HeroSection({
                     type="button"
                     onClick={() => handleStep(1)}
                     aria-label="Next reel"
-                    className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-sm border border-white/15 bg-white/[0.03] text-zinc-200 transition-colors hover:border-[#2979FF] hover:bg-[#2979FF]/20 hover:text-white"
+                    className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-sm border border-white/15 bg-white/[0.03] text-zinc-200 transition-colors hover:border-[#7F011F] hover:bg-[#7F011F]/20 hover:text-[#F5EBD0]"
                   >
                     <ChevronRight className="h-5 w-5" />
                   </button>
@@ -543,7 +543,7 @@ export default function HeroSection({
                 <button
                   type="button"
                   onClick={onExploreShortForm}
-                  className="mt-3.5 inline-flex cursor-pointer items-center gap-1.5 font-mono text-[11px] font-medium tracking-[0.16em] text-[#5393FF] uppercase transition-colors hover:text-white"
+                  className="mt-3.5 inline-flex cursor-pointer items-center gap-1.5 font-mono text-[11px] font-medium tracking-[0.16em] text-[#F5EBD0] uppercase transition-colors hover:text-[#F5EBD0]"
                 >
                   <span>EXPLORE ALL SHORT-FORM VIDEOS</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -567,7 +567,7 @@ export default function HeroSection({
           <button
             type="button"
             onClick={() => scrollToTarget('#work')}
-            className="group inline-flex cursor-pointer items-center gap-3 font-mono text-[11px] tracking-[0.22em] text-zinc-400 uppercase transition-colors hover:text-[#2979FF]"
+            className="group inline-flex cursor-pointer items-center gap-3 font-mono text-[11px] tracking-[0.22em] text-zinc-400 uppercase transition-colors hover:text-[#F5EBD0]"
           >
             <span>Scroll to Selected Work</span>
             <span aria-hidden="true" className="scroll-cue relative h-6 w-px overflow-hidden bg-white/15" />

@@ -12,9 +12,9 @@ const RING_SPRING = { stiffness: 420, damping: 34, mass: 0.55 };
 const INTERACTIVE = 'a, button, [role="button"], [role="tab"], summary, label';
 
 const RING_STATES = {
-  default: { width: 34, height: 34, backgroundColor: 'rgba(41, 121, 255, 0)', borderColor: 'rgba(245, 245, 247, 0.5)' },
-  link: { width: 58, height: 58, backgroundColor: 'rgba(41, 121, 255, 0.14)', borderColor: 'rgba(83, 147, 255, 0.95)' },
-  label: { width: 84, height: 84, backgroundColor: 'rgba(41, 121, 255, 0.94)', borderColor: 'rgba(83, 147, 255, 0)' },
+  default: { width: 34, height: 34, backgroundColor: 'rgba(127,1,31, 0)', borderColor: 'rgba(245, 245, 247, 0.5)' },
+  link: { width: 58, height: 58, backgroundColor: 'rgba(127,1,31, 0.14)', borderColor: 'rgba(127,1,31, 0.95)' },
+  label: { width: 84, height: 84, backgroundColor: 'rgba(127,1,31, 0.94)', borderColor: 'rgba(127,1,31, 0)' },
 };
 
 const RING_TRANSITION = {
@@ -115,7 +115,7 @@ export default function CustomCursor() {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.6 }}
                 transition={{ duration: 0.2 }}
-                className="absolute font-mono text-[10px] font-semibold tracking-[0.22em] text-white uppercase"
+                className="absolute font-mono text-[10px] font-semibold tracking-[0.22em] text-[#F5EBD0] uppercase"
               >
                 {label}
               </motion.span>
