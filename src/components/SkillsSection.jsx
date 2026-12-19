@@ -1,8 +1,13 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Cpu } from 'lucide-react';
 import { SKILLS_DATA } from '../data/portfolioData';
+import BlurReveal from './motion/BlurReveal';
+import ScrollWords from './motion/ScrollWords';
+import TiltCard from './motion/TiltCard';
 
 function SoftwareVisual({ id }) {
+  const reduceMotion = useReducedMotion();
+
   if (id === 'after-effects') {
     return (
       <div
@@ -19,6 +24,7 @@ function SoftwareVisual({ id }) {
           <line x1="0" y1="16" x2="320" y2="16" stroke="rgba(255,255,255,0.05)" strokeWidth="1" />
           {/* Motion Bezier curve */}
           <motion.path
+            id="ae-speed-curve"
             d="M 12 56 C 95 56, 110 16, 160 16 C 210 16, 225 56, 308 56"
             fill="none"
             stroke="#2979FF"
@@ -35,6 +41,23 @@ function SoftwareVisual({ id }) {
           <rect x="8" y="52" width="8" height="8" transform="rotate(45 12 56)" fill="#F5F5F7" />
           <rect x="156" y="12" width="8" height="8" transform="rotate(45 160 16)" fill="#2979FF" />
           <rect x="304" y="52" width="8" height="8" transform="rotate(45 308 56)" fill="#F5F5F7" />
+          {/* A glowing value rides the curve with a real easy-ease timing */}
+          {!reduceMotion && (
+            <g>
+              <circle r="9" fill="#2979FF" opacity="0.28" />
+              <circle r="3.5" fill="#E8F0FF" />
+              <animateMotion
+                dur="2.6s"
+                repeatCount="indefinite"
+                calcMode="spline"
+                keyPoints="0;1"
+                keyTimes="0;1"
+                keySplines="0.42 0 0.58 1"
+              >
+                <mpath href="#ae-speed-curve" />
+              </animateMotion>
+            </g>
+          )}
         </svg>
       </div>
     );
@@ -49,7 +72,7 @@ function SoftwareVisual({ id }) {
         <span>MULTI-TRACK SEQUENCE</span>
         <span className="text-[#5393FF]">V1–V3 · A1–A2</span>
       </div>
-      <div className="relative space-y-2">
+      <div className="relative space-y-2 overflow-hidden">
         {/* Video tracks */}
         <div className="flex items-center gap-2">
           <span className="w-6 font-mono text-[10px] text-zinc-500">V2</span>
@@ -67,6 +90,14 @@ function SoftwareVisual({ id }) {
           <span className="w-6 font-mono text-[10px] text-zinc-500">A1</span>
           <div className="h-3.5 flex-1 rounded-[2px] border border-emerald-500/30 bg-emerald-500/15" />
         </div>
+
+        {/* Playhead scrubbing across the sequence */}
+        <div className="pointer-events-none absolute inset-y-0 right-0 left-8">
+          <div className="playhead absolute inset-y-0 left-0 w-full">
+            <span className="absolute -top-0.5 -left-[3px] h-1.5 w-[7px] rounded-[1px] bg-[#5393FF]" />
+            <span className="absolute inset-y-0 left-0 w-px bg-[#5393FF] shadow-[0_0_8px_rgba(83,147,255,0.9)]" />
+          </div>
+        </div>
       </div>
     </div>
   );
@@ -80,11 +111,10 @@ export default function SkillsSection() {
     >
       <div className="studio-container">
         {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.65 }}
+        <BlurReveal
+          y={24}
+          duration={0.9}
+          amount={0.25}
           className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end"
         >
           <div>
@@ -92,70 +122,81 @@ export default function SkillsSection() {
               <Cpu className="h-3.5 w-3.5" />
               <span>{SKILLS_DATA.eyebrow}</span>
             </div>
-            <h2 className="font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
-              {SKILLS_DATA.heading}
-            </h2>
+            <ScrollWords
+              as="h2"
+              text={SKILLS_DATA.heading}
+              className="font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl"
+            />
           </div>
 
           <p className="max-w-md text-sm leading-relaxed text-zinc-400 sm:text-base">
             {SKILLS_DATA.subheading}
           </p>
-        </motion.div>
+        </BlurReveal>
 
         {/* Software Modules Grid */}
         <div className="grid gap-8 lg:grid-cols-2">
           {SKILLS_DATA.tools.map((tool, index) => (
-            <motion.div
+            <BlurReveal
               key={tool.id}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.6, delay: index * 0.12 }}
-              className="group relative overflow-hidden rounded-sm border border-white/12 bg-[#0C0C0F] p-7 transition-colors duration-300 hover:border-[#2979FF]/50 sm:p-9"
+              y={24}
+              amount={0.2}
+              duration={0.9}
+              delay={index * 0.12}
+              className="h-full"
             >
-              {/* Subtle corner glow */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-20 -right-20 h-48 w-48 rounded-full bg-[#2979FF]/[0.08] blur-3xl transition-opacity duration-500 group-hover:opacity-100"
-              />
-
-              <div className="relative flex items-start justify-between gap-5">
-                <div className="flex items-center gap-4">
-                  {/* Adobe-inspired Software Monogram */}
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-sm border border-[#2979FF]/50 bg-[#08080C] font-display text-2xl font-extrabold tracking-tight text-[#5393FF] shadow-[0_0_24px_rgba(41,121,255,0.2)]">
-                    {tool.monogram}
-                  </div>
-                  <div>
-                    <span className="font-mono text-[11px] tracking-[0.2em] text-zinc-500 uppercase">
-                      {tool.role}
-                    </span>
-                    <h3 className="mt-1 font-display text-xl font-bold tracking-tight text-white sm:text-2xl">
-                      {tool.name}
-                    </h3>
-                  </div>
+              <TiltCard
+                max={5}
+                hoverScale={1.01}
+                perspective={1400}
+                className="group relative h-full rounded-sm border border-white/12 bg-[#0C0C0F] p-7 transition-[border-color,box-shadow] duration-300 hover:border-[#2979FF]/50 hover:shadow-[0_30px_80px_rgba(41,121,255,0.12)] sm:p-9"
+              >
+                {/* Corner glow + pointer-tracking spotlight */}
+                <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden rounded-sm">
+                  <div className="absolute -top-20 -right-20 h-48 w-48 rounded-full bg-[#2979FF]/[0.08] blur-3xl" />
+                  <div className="tilt-spotlight absolute inset-0" />
                 </div>
-              </div>
 
-              <p className="mt-5 text-sm leading-relaxed text-zinc-300 sm:text-base">
-                {tool.description}
-              </p>
+                <div className="relative">
+                  <div className="flex items-start justify-between gap-5">
+                    <div className="flex items-center gap-4">
+                      {/* Adobe-inspired Software Monogram */}
+                      <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-sm border border-[#2979FF]/50 bg-[#08080C] font-display text-2xl font-extrabold tracking-tight text-[#5393FF] shadow-[0_0_24px_rgba(41,121,255,0.2)] transition-shadow duration-500 group-hover:shadow-[0_0_36px_rgba(41,121,255,0.45)]">
+                        {tool.monogram}
+                      </div>
+                      <div>
+                        <span className="font-mono text-[11px] tracking-[0.2em] text-zinc-500 uppercase">
+                          {tool.role}
+                        </span>
+                        <h3 className="mt-1 font-display text-xl font-bold tracking-tight text-white sm:text-2xl">
+                          {tool.name}
+                        </h3>
+                      </div>
+                    </div>
+                  </div>
 
-              {/* Capabilities List */}
-              <ul className="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                {tool.capabilities.map((cap) => (
-                  <li
-                    key={cap}
-                    className="flex items-center gap-2 font-mono text-xs text-zinc-400"
-                  >
-                    <span className="h-1 w-1 rounded-full bg-[#2979FF]" />
-                    <span>{cap}</span>
-                  </li>
-                ))}
-              </ul>
+                  <p className="mt-5 text-sm leading-relaxed text-zinc-300 sm:text-base">
+                    {tool.description}
+                  </p>
 
-              {/* Software-inspired Visual Accent */}
-              <SoftwareVisual id={tool.id} />
-            </motion.div>
+                  {/* Capabilities List */}
+                  <ul className="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                    {tool.capabilities.map((cap) => (
+                      <li
+                        key={cap}
+                        className="flex items-center gap-2 font-mono text-xs text-zinc-400"
+                      >
+                        <span className="h-1 w-1 rounded-full bg-[#2979FF]" />
+                        <span>{cap}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {/* Software-inspired Visual Accent */}
+                  <SoftwareVisual id={tool.id} />
+                </div>
+              </TiltCard>
+            </BlurReveal>
           ))}
         </div>
       </div>

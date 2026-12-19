@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   Mail,
   Phone,
@@ -12,6 +12,13 @@ import {
   Send,
 } from 'lucide-react';
 import { PROFILE_INFO } from '../data/portfolioData';
+import { EASE_OUT } from '../utils/motion';
+import BlurReveal from './motion/BlurReveal';
+import BubbleTile from './motion/BubbleTile';
+import Magnetic from './motion/Magnetic';
+import ScrollTilt from './motion/ScrollTilt';
+import ScrollWords from './motion/ScrollWords';
+import WeightText from './motion/WeightText';
 
 const SOCIAL_ICONS = {
   instagram: Instagram,
@@ -43,13 +50,13 @@ export default function ContactSection() {
         className="pointer-events-none absolute bottom-0 left-1/2 h-[380px] w-[720px] -translate-x-1/2 rounded-full bg-[#2979FF]/[0.07] blur-[140px]"
       />
 
-      <div className="studio-container relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.7 }}
-          className="rounded-sm border border-white/12 bg-[#0B0B0E] p-7 sm:p-12 lg:p-16"
+      {/* The panel tips up out of perspective as it scrolls into view */}
+      <ScrollTilt rotate={20} scaleFrom={0.9} className="studio-container relative z-10">
+        <BlurReveal
+          y={40}
+          duration={1}
+          amount={0.25}
+          className="beam-border relative rounded-sm border border-white/12 bg-[#0B0B0E] p-7 sm:p-12 lg:p-16"
         >
           <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
             {/* Left Heading, Email & Phone Actions */}
@@ -59,13 +66,19 @@ export default function ContactSection() {
                 <span>04 // LET&apos;S COLLABORATE</span>
               </div>
 
-              <h2 className="font-display text-4xl leading-[0.98] font-extrabold tracking-tight text-white sm:text-6xl">
-                HAVE A PROJECT IN MIND?
-              </h2>
+              <WeightText
+                as="h2"
+                text="HAVE A PROJECT IN MIND?"
+                reach={160}
+                stroke={1.6}
+                className="font-display text-4xl leading-[0.98] font-extrabold tracking-tight text-white sm:text-6xl"
+              />
 
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-xl">
-                Let&apos;s turn your ideas into something worth watching.
-              </p>
+              <ScrollWords
+                as="p"
+                text="Let's turn your ideas into something worth watching."
+                className="mt-5 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-xl"
+              />
 
               {/* Direct Email & Phone */}
               <div className="mt-9 space-y-5">
@@ -75,14 +88,16 @@ export default function ContactSection() {
                   </p>
 
                   <div className="flex flex-wrap items-center gap-3">
-                    <a
-                      href={`mailto:${PROFILE_INFO.email}`}
-                      className="inline-flex items-center gap-3 rounded-sm bg-[#2979FF] px-6 py-4 font-mono text-xs font-semibold tracking-[0.16em] text-white uppercase transition-all duration-300 hover:bg-[#3B86FF] hover:shadow-[0_0_32px_rgba(41,121,255,0.45)] sm:px-8"
-                    >
-                      <Mail className="h-4 w-4" />
-                      <span>Email Surya Badri</span>
-                      <ArrowUpRight className="h-4 w-4" />
-                    </a>
+                    <Magnetic strength={0.2}>
+                      <a
+                        href={`mailto:${PROFILE_INFO.email}`}
+                        className="btn-shine inline-flex items-center gap-3 rounded-sm bg-[#2979FF] px-6 py-4 font-mono text-xs font-semibold tracking-[0.16em] text-white uppercase transition-all duration-300 hover:bg-[#3B86FF] hover:shadow-[0_0_32px_rgba(41,121,255,0.45)] sm:px-8"
+                      >
+                        <Mail className="h-4 w-4" />
+                        <span>Email Surya Badri</span>
+                        <ArrowUpRight className="h-4 w-4" />
+                      </a>
+                    </Magnetic>
 
                     <a
                       href={`tel:${PROFILE_INFO.phone}`}
@@ -109,17 +124,28 @@ export default function ContactSection() {
                     aria-label="Copy email address"
                     className="inline-flex cursor-pointer items-center gap-1.5 rounded-sm border border-white/12 bg-white/[0.02] px-2.5 py-1.5 font-mono text-[11px] tracking-[0.08em] text-zinc-300 transition-colors hover:border-[#2979FF] hover:text-white"
                   >
-                    {copied ? (
-                      <>
-                        <Check className="h-3.5 w-3.5 text-emerald-400" />
-                        <span className="text-emerald-400">Copied</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="h-3.5 w-3.5 text-[#5393FF]" />
-                        <span>Copy</span>
-                      </>
-                    )}
+                    <AnimatePresence mode="wait" initial={false}>
+                      <motion.span
+                        key={copied ? 'copied' : 'copy'}
+                        initial={{ opacity: 0, y: 6, filter: 'blur(6px)' }}
+                        animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                        exit={{ opacity: 0, y: -6, filter: 'blur(6px)' }}
+                        transition={{ duration: 0.2, ease: EASE_OUT }}
+                        className="inline-flex items-center gap-1.5"
+                      >
+                        {copied ? (
+                          <>
+                            <Check className="h-3.5 w-3.5 text-emerald-400" />
+                            <span className="text-emerald-400">Copied</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-3.5 w-3.5 text-[#5393FF]" />
+                            <span>Copy</span>
+                          </>
+                        )}
+                      </motion.span>
+                    </AnimatePresence>
                   </button>
                 </div>
               </div>
@@ -134,65 +160,69 @@ export default function ContactSection() {
               </div>
 
               <div className="space-y-3">
-                {PROFILE_INFO.socials.map((social) => {
+                {PROFILE_INFO.socials.map((social, index) => {
                   const Icon = SOCIAL_ICONS[social.id] || Instagram;
                   const isComingSoon = social.status === 'coming_soon' || !social.url;
 
-                  if (isComingSoon) {
-                    return (
-                      <div
-                        key={social.id}
-                        aria-disabled="true"
-                        className="flex cursor-default items-center justify-between rounded-sm border border-white/8 bg-[#08080A]/75 px-4 py-3.5 opacity-75"
-                      >
-                        <div className="flex items-center gap-3.5">
-                          <Icon className="h-4 w-4 text-zinc-500" />
-                          <div>
-                            <p className="font-display text-sm font-bold text-zinc-300">
-                              {social.label}
-                            </p>
-                            <p className="font-mono text-[11px] text-zinc-500">
-                              Coming Soon
-                            </p>
-                          </div>
-                        </div>
-
-                        <span className="rounded-sm border border-white/10 bg-white/[0.03] px-2 py-0.5 font-mono text-[10px] tracking-[0.14em] text-zinc-500 uppercase">
-                          Coming Soon
-                        </span>
-                      </div>
-                    );
-                  }
-
                   return (
-                    <a
+                    <BlurReveal
                       key={social.id}
-                      href={social.url}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      className="group flex items-center justify-between rounded-sm border border-white/12 bg-[#08080A] px-4 py-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#2979FF]/70 hover:bg-[#2979FF]/[0.08] hover:shadow-[0_10px_28px_rgba(41,121,255,0.14)]"
+                      y={16}
+                      duration={0.8}
+                      delay={index * 0.08}
                     >
-                      <div className="flex items-center gap-3.5">
-                        <Icon className="h-4 w-4 text-[#5393FF] transition-transform duration-200 group-hover:scale-110" />
-                        <div>
-                          <p className="font-display text-sm font-bold text-white">
-                            {social.label}
-                          </p>
-                          <p className="font-mono text-[11px] text-zinc-400">
-                            {social.handle}
-                          </p>
-                        </div>
-                      </div>
+                      {isComingSoon ? (
+                        <div
+                          aria-disabled="true"
+                          className="flex cursor-default items-center justify-between rounded-sm border border-white/8 bg-[#08080A]/75 px-4 py-3.5 opacity-75"
+                        >
+                          <div className="flex items-center gap-3.5">
+                            <Icon className="h-4 w-4 text-zinc-500" />
+                            <div>
+                              <p className="font-display text-sm font-bold text-zinc-300">
+                                {social.label}
+                              </p>
+                              <p className="font-mono text-[11px] text-zinc-500">
+                                Coming Soon
+                              </p>
+                            </div>
+                          </div>
 
-                      <ArrowUpRight className="h-4 w-4 text-zinc-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
-                    </a>
+                          <span className="rounded-sm border border-white/10 bg-white/[0.03] px-2 py-0.5 font-mono text-[10px] tracking-[0.14em] text-zinc-500 uppercase">
+                            Coming Soon
+                          </span>
+                        </div>
+                      ) : (
+                        <BubbleTile
+                          as="a"
+                          href={social.url}
+                          target="_blank"
+                          rel="noreferrer noopener"
+                          className="group flex items-center justify-between rounded-sm border border-white/12 bg-[#08080A] px-4 py-3.5 transition-colors duration-200 hover:border-[#2979FF]/70 hover:bg-[#2979FF]/[0.08] hover:shadow-[0_10px_28px_rgba(41,121,255,0.14)]"
+                        >
+                          <div className="flex items-center gap-3.5">
+                            <Icon className="h-4 w-4 text-[#5393FF] transition-transform duration-200 group-hover:scale-110" />
+                            <div>
+                              <p className="font-display text-sm font-bold text-white">
+                                {social.label}
+                              </p>
+                              <p className="font-mono text-[11px] text-zinc-400">
+                                {social.handle}
+                              </p>
+                            </div>
+                          </div>
+
+                          <ArrowUpRight className="h-4 w-4 text-zinc-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
+                        </BubbleTile>
+                      )}
+                    </BlurReveal>
                   );
                 })}
               </div>
             </div>
           </div>
-        </motion.div>
-      </div>
+        </BlurReveal>
+      </ScrollTilt>
     </section>
   );
 }
