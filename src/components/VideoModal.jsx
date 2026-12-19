@@ -94,7 +94,10 @@ export default function VideoModal({ project, onClose, onNavigate, hasPrev, hasN
             </div>
 
             {/* Immersive Centered Video Stage */}
-            <div className="flex min-h-0 flex-1 items-center justify-center bg-[#040406] p-2 sm:p-5">
+            <div
+              className="flex min-h-0 flex-1 items-center justify-center bg-[#040406] p-2 sm:p-5"
+              style={{ containerType: 'size' }}
+            >
               <CustomVideoPlayer
                 videoUrl={project.videoUrl}
                 posterUrl={project.thumbnail}

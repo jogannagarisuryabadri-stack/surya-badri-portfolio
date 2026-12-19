@@ -67,11 +67,9 @@ export default function CustomVideoPlayer({
     }
   };
 
-  // Preserve original aspect ratio while filling available modal stage
+  // Fit the 16:9 player within the modal stage in both dimensions.
   const sizeClass = immersive
-    ? isVertical
-      ? 'aspect-[9/16] h-full max-h-[68dvh] sm:max-h-[74vh] w-auto max-w-full'
-      : 'aspect-video w-full max-w-[min(100%,calc(74vh*16/9))]'
+    ? 'aspect-video w-[min(100cqw,calc(100cqh*16/9))]'
     : isVertical
       ? 'mx-auto aspect-[9/16] max-h-[72vh] w-full max-w-[380px]'
       : 'aspect-video w-full';
@@ -96,7 +94,7 @@ export default function CustomVideoPlayer({
           referrerPolicy="strict-origin-when-cross-origin"
           allowFullScreen
           loading="lazy"
-          className="h-full w-full border-0"
+          className="block h-full w-full border-0"
         />
       ) : (
         <video
