@@ -69,6 +69,62 @@
   scrollbar-width: none;
 }
 
+.reviews-scrollbar {
+  scrollbar-color: #7F011F #211015;
+  scrollbar-width: thin;
+}
+
+.reviews-scrollbar::-webkit-scrollbar {
+  height: 8px;
+}
+
+.reviews-scrollbar::-webkit-scrollbar-track {
+  background: #211015;
+  border-radius: 4px;
+}
+
+.reviews-scrollbar::-webkit-scrollbar-thumb {
+  background: #7F011F;
+  border-radius: 4px;
+}
+
+.review-pixel {
+  background: #7F011F;
+  transition: opacity 0.5s ease;
+}
+
+.review-pixel:nth-child(5n) {
+  background: #560017;
+}
+
+.review-pixel:nth-child(7n) {
+  background: #a30c2f;
+}
+
+.review-visible .review-pixel {
+  opacity: 0;
+}
+
+.review-pixel-edge {
+  position: absolute;
+  top: 0;
+  bottom: 0.75rem;
+  width: 3.5rem;
+  pointer-events: none;
+  opacity: 0.4;
+  background: repeating-conic-gradient(#7F011F 0% 25%, transparent 0% 50%) 0 0 / 16px 16px;
+}
+
+.review-pixel-edge-left {
+  left: 0;
+  mask-image: linear-gradient(to right, #000, transparent);
+}
+
+.review-pixel-edge-right {
+  right: 0;
+  mask-image: linear-gradient(to left, #000, transparent);
+}
+
 /* Subtle cinema film grain overlay */
 .film-grain {
   background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);

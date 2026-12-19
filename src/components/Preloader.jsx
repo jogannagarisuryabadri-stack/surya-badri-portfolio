@@ -60,6 +60,26 @@ export default function Preloader({ onFinish }) {
           {/* Cinema frame lines */}
           <div className="pointer-events-none absolute inset-6 border border-white/[0.06] sm:inset-10" />
 
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0, y: '-25%' }}
+            animate={{ opacity: 1, y: '0%' }}
+            transition={{
+              opacity: { duration: 0.3 },
+              y: { type: 'spring', stiffness: 80, damping: 11, mass: 0.8 },
+            }}
+            className="pointer-events-none absolute -top-4 right-[4%] w-16 sm:w-24 lg:w-36 xl:w-40"
+          >
+            <motion.img
+              src="/images/hanging-character.png"
+              alt=""
+              draggable="false"
+              initial={reduceMotion ? false : { rotate: -2.5 }}
+              animate={{ rotate: reduceMotion ? 0 : 2.5 }}
+              transition={reduceMotion ? { duration: 0 } : { duration: 2, ease: 'easeInOut', repeat: Infinity, repeatType: 'mirror' }}
+              className="block h-auto w-full origin-[47%_0%]"
+            />
+          </motion.div>
+
           {/* Slate metadata */}
           <div className="absolute top-10 left-10 hidden font-mono text-[10px] tracking-[0.3em] text-zinc-600 uppercase sm:block">
             Scene 01 // Take 01

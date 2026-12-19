@@ -17,6 +17,7 @@ const NAV_LINKS = [
   { label: 'Work', href: '#work', id: 'work' },
   { label: 'About', href: '#about', id: 'about' },
   { label: 'Skills', href: '#skills', id: 'skills' },
+  { label: 'Reviews', href: '#reviews', id: 'reviews' },
   { label: 'Contact', href: '#contact', id: 'contact' },
 ];
 
@@ -113,7 +114,17 @@ export default function Navbar({ introReady = true }) {
             className="group flex items-center gap-3 focus:outline-none"
           >
             <span className="flex h-9 w-9 items-center justify-center rounded-sm border border-white/15 bg-white/[0.03] text-[#F5EBD0] transition-colors [perspective:300px] group-hover:border-[#7F011F]/60 group-hover:bg-[#7F011F]/10">
-              <Film className="h-4 w-4 transition-transform duration-700 ease-out group-hover:[transform:rotateY(360deg)]" />
+              <span
+                aria-hidden="true"
+                className="relative block h-5 w-5 transition-transform duration-700 ease-out [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] group-focus-visible:[transform:rotateY(180deg)] motion-reduce:transition-none"
+              >
+                <span className="absolute inset-0 flex items-center justify-center [backface-visibility:hidden]">
+                  <Film className="h-4 w-4" />
+                </span>
+                <span className="absolute inset-0 [backface-visibility:hidden] [transform:rotateY(180deg)]">
+                  <img src="/images/spider-emblem.png" alt="" className="h-full w-full object-contain" />
+                </span>
+              </span>
             </span>
             <div className="flex flex-col">
               <span className="font-sans text-sm font-semibold tracking-tight text-[#F5EBD0] sm:text-base">
@@ -127,7 +138,7 @@ export default function Navbar({ introReady = true }) {
 
           {/* Desktop Navigation */}
           <ul
-            className="hidden items-center gap-8 md:flex"
+            className="hidden items-center gap-5 md:flex lg:gap-8"
             onPointerLeave={() => setHoveredId(null)}
           >
             {NAV_LINKS.map((item) => {

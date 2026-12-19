@@ -63,7 +63,7 @@ export default function ContactSection() {
             <div className="lg:col-span-7">
               <div className="mb-4 inline-flex items-center gap-2 font-mono text-xs tracking-[0.22em] text-[#F5EBD0] uppercase">
                 <Send className="h-3.5 w-3.5" />
-                <span>04 // LET&apos;S COLLABORATE</span>
+                <span>05 // LET&apos;S COLLABORATE</span>
               </div>
 
               <WeightText

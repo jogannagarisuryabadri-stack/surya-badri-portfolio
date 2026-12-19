@@ -6,6 +6,7 @@ import HeroSection from './components/HeroSection';
 import PortfolioSection from './components/PortfolioSection';
 import AboutSection from './components/AboutSection';
 import SkillsSection from './components/SkillsSection';
+import ReviewsSection from './components/ReviewsSection';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
 import VideoModal from './components/VideoModal';
@@ -69,6 +70,7 @@ export default function App() {
           />
           <AboutSection />
           <SkillsSection />
+          <ReviewsSection />
           <ContactSection />
         </main>
 
