@@ -45,7 +45,7 @@ function FilterPill() {
     <motion.span
       layoutId="portfolio-filter-pill"
       transition={FILTER_PILL_TRANSITION}
-      className="absolute inset-0 rounded-sm bg-[#2979FF]/20 shadow-[0_0_20px_rgba(41,121,255,0.25)]"
+      className="absolute inset-0 rounded-sm bg-[#7F011F]/20 shadow-[0_0_20px_rgba(127,1,31,0.25)]"
     />
   );
 }
@@ -117,15 +117,15 @@ export default function PortfolioSection({
           </VelocityMarquee>
         </div>
 
-        <div className="relative -mx-[5%] -rotate-[2deg] bg-[#2979FF] py-3 shadow-[0_24px_60px_rgba(41,121,255,0.35)] sm:py-4">
+        <div className="relative -mx-[5%] -rotate-[2deg] bg-[#7F011F] py-3 shadow-[0_24px_60px_rgba(127,1,31,0.35)] sm:py-4">
           <VelocityMarquee baseVelocity={-2.2}>
             {MARQUEE_ITEMS.map((item) => (
               <span
                 key={item}
-                className="flex items-center gap-6 pr-6 font-display text-xl font-extrabold tracking-tight text-[#05070D] uppercase sm:text-3xl"
+                className="flex items-center gap-6 pr-6 font-display text-xl font-extrabold tracking-tight text-[#F5EBD0] uppercase sm:text-3xl"
               >
                 <span>{item}</span>
-                <span className="h-2 w-2 rotate-45 bg-[#05070D]" />
+                <span className="h-2 w-2 rotate-45 bg-[#F5EBD0]" />
               </span>
             ))}
           </VelocityMarquee>
@@ -142,16 +142,16 @@ export default function PortfolioSection({
         >
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
-              <div className="mb-4 flex items-center gap-2.5 font-mono text-xs tracking-[0.22em] text-[#5393FF] uppercase">
+              <div className="mb-4 flex items-center gap-2.5 font-mono text-xs tracking-[0.22em] text-[#F5EBD0] uppercase">
                 <Clapperboard className="h-3.5 w-3.5" />
                 <span>01 // SELECTED WORK</span>
               </div>
-              <h2 className="font-display text-4xl leading-[0.94] font-extrabold tracking-tight text-white sm:text-6xl lg:text-7xl">
+              <h2 className="font-display text-4xl leading-[0.94] font-extrabold tracking-tight text-[#F5EBD0] sm:text-6xl lg:text-7xl">
                 <ScrollWords as="span" text="EVERY FRAME." />
                 <ScrollWords
                   as="span"
                   text="WORTH WATCHING."
-                  className="mt-1 block text-[#5393FF]"
+                  className="mt-1 block text-[#F5EBD0]"
                 />
               </h2>
             </div>
@@ -174,8 +174,8 @@ export default function PortfolioSection({
               onClick={() => setActiveFilter('all')}
               className={`relative inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-sm border px-4 py-2.5 font-mono text-xs tracking-[0.12em] uppercase transition-colors ${
                 activeFilter === 'all'
-                  ? 'border-[#2979FF] text-white'
-                  : 'border-white/12 bg-white/[0.02] text-zinc-400 hover:border-white/25 hover:text-white'
+                  ? 'border-[#7F011F] text-[#F5EBD0]'
+                  : 'border-white/12 bg-white/[0.02] text-zinc-400 hover:border-white/25 hover:text-[#F5EBD0]'
               }`}
             >
               {activeFilter === 'all' && <FilterPill />}
@@ -198,17 +198,17 @@ export default function PortfolioSection({
                   onClick={() => setActiveFilter(category.id)}
                   className={`relative inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-sm border px-4 py-2.5 font-mono text-xs tracking-[0.12em] uppercase transition-colors ${
                     isSelected
-                      ? 'border-[#2979FF] text-white'
-                      : 'border-white/12 bg-white/[0.02] text-zinc-400 hover:border-white/25 hover:text-white'
+                      ? 'border-[#7F011F] text-[#F5EBD0]'
+                      : 'border-white/12 bg-white/[0.02] text-zinc-400 hover:border-white/25 hover:text-[#F5EBD0]'
                   }`}
                 >
                   {isSelected && <FilterPill />}
-                  <span className="relative text-[#5393FF]">{category.number}</span>
+                  <span className="relative text-[#F5EBD0]">{category.number}</span>
                   <span className="relative">{category.shortTitle}</span>
                   <span
                     className={`relative rounded-xs px-1.5 py-0.5 text-[10px] ${
                       isSelected
-                        ? 'bg-[#2979FF]/35 text-white'
+                        ? 'bg-[#7F011F]/35 text-[#F5EBD0]'
                         : 'bg-white/[0.06] text-zinc-400'
                     }`}
                   >
@@ -232,18 +232,18 @@ export default function PortfolioSection({
                   y={20}
                   amount={0.2}
                   duration={0.7}
-                  className="mb-10 flex flex-wrap items-end justify-between gap-4 border-l-2 border-[#2979FF] pl-5"
+                  className="mb-10 flex flex-wrap items-end justify-between gap-4 border-l-2 border-[#7F011F] pl-5"
                 >
                   <div>
                     <div className="flex flex-wrap items-center gap-2.5">
-                      <span className="font-mono text-xs tracking-[0.22em] text-[#5393FF] uppercase">
+                      <span className="font-mono text-xs tracking-[0.22em] text-[#F5EBD0] uppercase">
                         CATEGORY {category.number}
                       </span>
                       <span className="rounded-sm border border-white/12 bg-white/[0.03] px-2 py-0.5 font-mono text-[10px] tracking-[0.16em] text-zinc-300 uppercase">
                         {count} {count === 1 ? 'Video' : 'Videos'}
                       </span>
                     </div>
-                    <h3 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-white sm:text-4xl">
+                    <h3 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-[#F5EBD0] sm:text-4xl">
                       {category.title}
                     </h3>
                   </div>
@@ -261,15 +261,15 @@ export default function PortfolioSection({
                         <div className="mb-8 flex flex-wrap items-end justify-between gap-3 border-b border-white/[0.07] pb-5">
                           <div>
                             <div className="flex items-center gap-2.5">
-                              <span className="font-mono text-xs tracking-[0.2em] text-[#5393FF] uppercase">
+                              <span className="font-mono text-xs tracking-[0.2em] text-[#F5EBD0] uppercase">
                                 {sub.number}
                               </span>
-                              <span className="rounded-sm border border-[#2979FF]/30 bg-[#2979FF]/10 px-2 py-0.5 font-mono text-[10px] tracking-[0.14em] text-[#7FB0FF] uppercase">
+                              <span className="rounded-sm border border-[#7F011F]/30 bg-[#7F011F]/10 px-2 py-0.5 font-mono text-[10px] tracking-[0.14em] text-[#F5EBD0] uppercase">
                                 {sub.projects.length}{' '}
                                 {sub.projects.length === 1 ? 'Video' : 'Videos'}
                               </span>
                             </div>
-                            <h4 className="mt-1 font-display text-xl font-bold tracking-tight text-white sm:text-2xl">
+                            <h4 className="mt-1 font-display text-xl font-bold tracking-tight text-[#F5EBD0] sm:text-2xl">
                               {sub.title}
                             </h4>
                           </div>

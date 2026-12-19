@@ -121,7 +121,7 @@ export default function CustomVideoPlayer({
           type="button"
           onClick={toggleFullscreen}
           aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
-          className="absolute right-3 bottom-3 z-20 flex h-8 w-8 cursor-pointer items-center justify-center rounded-sm border border-white/15 bg-[#080808]/80 text-zinc-200 opacity-0 backdrop-blur-md transition-opacity group-hover:opacity-100 hover:border-[#2979FF] hover:text-white focus:opacity-100"
+          className="absolute right-3 bottom-3 z-20 flex h-8 w-8 cursor-pointer items-center justify-center rounded-sm border border-white/15 bg-[#080808]/80 text-zinc-200 opacity-0 backdrop-blur-md transition-opacity group-hover:opacity-100 hover:border-[#7F011F] hover:text-[#F5EBD0] focus:opacity-100"
         >
           {isFullscreen ? (
             <Minimize className="h-4 w-4" />

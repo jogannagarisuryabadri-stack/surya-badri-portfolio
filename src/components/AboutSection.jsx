@@ -59,14 +59,14 @@ export default function AboutSection() {
                 <TiltLayer depth={46}>
                   <span className="absolute right-4 bottom-4 left-4 flex items-end justify-between">
                     <span>
-                      <span className="block font-display text-lg font-bold tracking-wide text-white">
+                      <span className="block font-display text-lg font-bold tracking-wide text-[#F5EBD0]">
                         {PROFILE_INFO.name}
                       </span>
-                      <span className="block font-mono text-[11px] tracking-[0.18em] text-[#7FB0FF] uppercase">
+                      <span className="block font-mono text-[11px] tracking-[0.18em] text-[#F5EBD0] uppercase">
                         {PROFILE_INFO.profession}
                       </span>
                     </span>
-                    <span className="rounded-sm border border-[#2979FF]/40 bg-[#080808]/80 px-2.5 py-1 font-mono text-[10px] tracking-[0.14em] text-zinc-200 uppercase backdrop-blur-md">
+                    <span className="rounded-sm border border-[#7F011F]/40 bg-[#080808]/80 px-2.5 py-1 font-mono text-[10px] tracking-[0.14em] text-zinc-200 uppercase backdrop-blur-md">
                       {PROFILE_INFO.experienceShort}
                     </span>
                   </span>
@@ -77,7 +77,7 @@ export default function AboutSection() {
               <div className="rounded-b-md border-t border-white/10 bg-[#0B0B0E] px-5 py-4">
                 <div className="mb-2.5 flex items-center justify-between font-mono text-[10px] tracking-[0.2em] text-zinc-400 uppercase">
                   <span>EDITOR PROFILE // SURYA BADRI</span>
-                  <span className="text-[#5393FF]">AE · PR</span>
+                  <span className="text-[#F5EBD0]">AE · PR</span>
                 </div>
                 <div className="flex h-3.5 items-end gap-1.5" aria-hidden="true">
                   {Array.from({ length: 28 }).map((_, i) => (
@@ -86,7 +86,7 @@ export default function AboutSection() {
                       style={{ animationDelay: `${-((i * 0.37) % 1.4).toFixed(2)}s` }}
                       className={`meter-bar block w-full rounded-t-xs ${
                         i % 7 === 0
-                          ? 'h-3.5 bg-[#2979FF]'
+                          ? 'h-3.5 bg-[#7F011F]'
                           : i % 3 === 0
                             ? 'h-2.5 bg-zinc-600'
                             : 'h-1.5 bg-zinc-800'
@@ -102,9 +102,9 @@ export default function AboutSection() {
               {ABOUT_DATA.highlights.map((item) => (
                 <div
                   key={item.label}
-                  className="rounded-sm border border-white/10 bg-[#0C0C0F] px-3.5 py-3.5 transition-[translate,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-[#2979FF]/40 hover:shadow-[0_14px_30px_rgba(41,121,255,0.12)]"
+                  className="rounded-sm border border-white/10 bg-[#0C0C0F] px-3.5 py-3.5 transition-[translate,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-[#7F011F]/40 hover:shadow-[0_14px_30px_rgba(127,1,31,0.12)]"
                 >
-                  <p className="font-display text-base font-bold text-white sm:text-lg">
+                  <p className="font-display text-base font-bold text-[#F5EBD0] sm:text-lg">
                     {item.value}
                   </p>
                   <p className="mt-0.5 font-mono text-[10px] tracking-[0.14em] text-zinc-500 uppercase">
@@ -122,7 +122,7 @@ export default function AboutSection() {
             amount={0.25}
             className="lg:col-span-7"
           >
-            <div className="mb-3 flex items-center gap-2.5 font-mono text-xs tracking-[0.22em] text-[#5393FF] uppercase">
+            <div className="mb-3 flex items-center gap-2.5 font-mono text-xs tracking-[0.22em] text-[#F5EBD0] uppercase">
               <Aperture className="h-3.5 w-3.5" />
               <span>{ABOUT_DATA.eyebrow}</span>
             </div>
@@ -130,7 +130,7 @@ export default function AboutSection() {
             <ScrollWords
               as="h2"
               text={ABOUT_DATA.heading}
-              className="font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl"
+              className="font-display text-3xl font-extrabold tracking-tight text-[#F5EBD0] sm:text-5xl"
             />
 
             <div className="mt-7 max-w-2xl space-y-5 text-base leading-relaxed text-zinc-300 sm:text-lg">
@@ -155,7 +155,7 @@ export default function AboutSection() {
                     delay={idx * 0.05}
                     className="flex items-center gap-2.5 text-sm text-zinc-200"
                   >
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#2979FF]" />
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#F5EBD0]" />
                     <span>{item}</span>
                   </BlurReveal>
                 ))}
@@ -174,7 +174,7 @@ export default function AboutSection() {
               </div>
               <a
                 href={`mailto:${PROFILE_INFO.email}?subject=Project%20Inquiry%20%E2%80%94%20Surya%20Badri`}
-                className="inline-flex items-center gap-2 rounded-sm border border-[#2979FF]/50 bg-[#2979FF]/15 px-4 py-2 font-mono text-xs tracking-[0.14em] text-white uppercase transition-colors hover:bg-[#2979FF]"
+                className="inline-flex items-center gap-2 rounded-sm border border-[#7F011F]/50 bg-[#7F011F]/15 px-4 py-2 font-mono text-xs tracking-[0.14em] text-[#F5EBD0] uppercase transition-colors hover:bg-[#7F011F]"
               >
                 <Mail className="h-3.5 w-3.5" />
                 <span>Get In Touch</span>

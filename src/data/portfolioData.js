@@ -20,6 +20,8 @@
 
 export const PROFILE_INFO = {
   name: 'SURYA BADRI',
+  heroTitle: 'BADRI & NITHESH',
+  brandName: 'Nithesh17.fx',
   displayName: 'Surya Badri',
   profession: 'Freelance Video Editor',
   heroSubtitle: 'FREELANCE VIDEO EDITOR & VISUAL STORYTELLER',
@@ -482,7 +484,7 @@ export const SKILLS_DATA = {
         'Visual Effects & Compositing',
         'Custom Transitions & Lower Thirds',
       ],
-      accentColor: '#2979FF',
+      accentColor: '#7F011F',
     },
     {
       id: 'premiere-pro',
@@ -497,7 +499,7 @@ export const SKILLS_DATA = {
         'Dialogue Cleanup, SFX & Audio Mixing',
         'High-Retention Short & Long-Form Cuts',
       ],
-      accentColor: '#5393FF',
+      accentColor: '#7F011F',
     },
   ],
 };

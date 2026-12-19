@@ -49,7 +49,7 @@ export default function App() {
       <SmoothScroll />
       <CustomCursor />
 
-      <div className="relative min-h-screen bg-[#080808] text-[#F5F5F7]">
+      <div className="relative min-h-screen bg-[#080808] text-[#F5EBD0]">
         {/* Studio timecode intro; the hero choreography starts as its curtain lifts */}
         <Preloader onFinish={handleIntroFinish} />
 

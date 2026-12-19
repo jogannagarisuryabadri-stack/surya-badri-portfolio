@@ -3,9 +3,9 @@ import { useReducedMotion } from 'framer-motion';
 
 const FOV = (50 * Math.PI) / 180;
 const CAMERA_Z = 8.5;
-const COLOR_LOW = [0.043, 0.122, 0.341];
-const COLOR_MID = [0.161, 0.475, 1.0];
-const COLOR_HIGH = [0.839, 0.902, 1.0];
+const COLOR_LOW = [0.18, 0.002, 0.044];
+const COLOR_MID = [127 / 255, 1 / 255, 31 / 255];
+const COLOR_HIGH = [245 / 255, 235 / 255, 208 / 255];
 
 const TERRAIN_VERTEX = `
 attribute vec3 aPoint;

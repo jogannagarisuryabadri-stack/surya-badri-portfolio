@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { PROFILE_INFO } from '../data/portfolioData';
 import { EASE_IN_OUT, EASE_OUT } from '../utils/motion';
 import { lockScroll, unlockScroll } from '../utils/smoothScroll';
 
-const NAME = 'SURYA BADRI';
 // The curtain's trailing edge sags while it lifts, then settles flat
 const CURTAIN_CURVED = 'M0 0 L100 0 Q50 100 0 0 Z';
 const CURTAIN_FLAT = 'M0 0 L100 0 Q50 0 0 0 Z';
@@ -68,7 +68,7 @@ export default function Preloader({ onFinish }) {
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-red-500" />
             REC
           </div>
-          <div className="absolute right-8 bottom-8 font-display text-6xl font-extrabold text-white/[0.06] tabular-nums sm:right-14 sm:bottom-12 sm:text-9xl">
+          <div className="absolute right-8 bottom-8 font-display text-6xl font-extrabold text-[#F5EBD0]/[0.06] tabular-nums sm:right-14 sm:bottom-12 sm:text-9xl">
             {String(percent).padStart(3, '0')}
           </div>
 
@@ -77,15 +77,15 @@ export default function Preloader({ onFinish }) {
             className="relative flex flex-col items-center gap-5 text-center"
           >
             <div className="flex items-center gap-2.5 font-mono text-xs tracking-[0.3em] text-zinc-400">
-              <span className="h-2 w-2 animate-pulse rounded-full bg-[#2979FF]" />
+              <span className="h-2 w-2 animate-pulse rounded-full bg-[#7F011F]" />
               <span>00:00:00:{String(frame).padStart(2, '0')}</span>
             </div>
 
             <div
-              className="font-display text-2xl font-extrabold tracking-[0.22em] text-white sm:text-4xl"
+              className="font-sans text-2xl font-semibold tracking-tight text-[#F5EBD0] sm:text-4xl"
               style={{ perspective: '600px' }}
             >
-              {[...NAME].map((char, index) => (
+              {[...PROFILE_INFO.brandName].map((char, index) => (
                 <motion.span
                   key={index}
                   initial={{ opacity: 0, y: '0.6em', rotateX: -90 }}
@@ -100,7 +100,7 @@ export default function Preloader({ onFinish }) {
 
             <div className="h-[2px] w-44 overflow-hidden bg-zinc-900">
               <div
-                className="h-full origin-left bg-[#2979FF] shadow-[0_0_12px_rgba(41,121,255,0.8)]"
+                className="h-full origin-left bg-[#7F011F] shadow-[0_0_12px_rgba(127,1,31,0.8)]"
                 style={{ transform: `scaleX(${progress})` }}
               />
             </div>
