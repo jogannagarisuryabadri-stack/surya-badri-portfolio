@@ -420,7 +420,7 @@ export default function HeroSection({
                           animate={getSlot(offset)}
                           transition={CARD_TRANSITION}
                           style={{ transformStyle: 'preserve-3d' }}
-                          className="group/card absolute inset-0 block cursor-pointer rounded-md text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7F011F]"
+                          className="group/card absolute inset-0 block cursor-pointer rounded-md text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5EBD0]"
                         >
                           {/* Thumbnail plane */}
                           <span

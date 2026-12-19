@@ -29,7 +29,7 @@ export default function ProjectCard({
         data-cursor="Play"
         max={9}
         hoverScale={1.03}
-        className="relative block w-full cursor-pointer rounded-sm border border-white/10 bg-[#0E0E11] text-left shadow-[0_12px_32px_rgba(0,0,0,0.35)] transition-[border-color,box-shadow] duration-300 group-hover:border-[#7F011F]/60 group-hover:shadow-[0_28px_70px_rgba(127,1,31,0.22)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7F011F]"
+        className="relative block w-full cursor-pointer rounded-sm border border-white/10 bg-[#0E0E11] text-left shadow-[0_12px_32px_rgba(0,0,0,0.35)] transition-[border-color,box-shadow] duration-300 group-hover:border-[#7F011F]/60 group-hover:shadow-[0_28px_70px_rgba(127,1,31,0.22)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5EBD0]"
       >
         {/* Frame matching the exact video aspect ratio; its layers stack in 3D */}
         <span
