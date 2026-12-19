@@ -1,0 +1,5 @@
+# Exclude large local MP4s from Vercel uploads (videos stream from Google Drive & YouTube)
+public/videos/
+node_modules/
+dist/
+*.log

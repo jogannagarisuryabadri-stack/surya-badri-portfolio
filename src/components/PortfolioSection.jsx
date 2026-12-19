@@ -1,0 +1,291 @@
+import { useMemo, useState } from 'react';
+import { motion } from 'framer-motion';
+import { Clapperboard } from 'lucide-react';
+import { PORTFOLIO_CATEGORIES } from '../data/portfolioData';
+import ProjectCard from './ProjectCard';
+import VideoModal from './VideoModal';
+
+function getCategoryProjects(category) {
+  if (Array.isArray(category.subcategories)) {
+    return category.subcategories.flatMap((sub) => sub.projects || []);
+  }
+  return category.projects || [];
+}
+
+function getGridClass(gridType, count) {
+  if (gridType === 'portrait') {
+    return 'grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 items-start';
+  }
+  if (count === 1) {
+    return 'grid grid-cols-1 gap-8 md:max-w-[65%] xl:max-w-[54%] items-start';
+  }
+  if (count === 2) {
+    return 'grid grid-cols-1 gap-8 md:grid-cols-2 xl:gap-10 items-start';
+  }
+  return 'grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3 xl:gap-10 items-start';
+}
+
+const MARQUEE_ITEMS = [
+  'SHORT-FORM CONTENT',
+  'MOTION GRAPHICS',
+  '3D EVENT PROMOS',
+  'EVENT HIGHLIGHTS',
+  'DOCUMENTARY STORYTELLING',
+  'GAMING & IRL',
+  'MINIMAL STYLE',
+];
+
+export default function PortfolioSection({
+  activeFilter: controlledFilter,
+  onFilterChange,
+}) {
+  const [internalFilter, setInternalFilter] = useState('all');
+  const activeFilter = controlledFilter ?? internalFilter;
+  const setActiveFilter = onFilterChange ?? setInternalFilter;
+
+  const [selectedProject, setSelectedProject] = useState(null);
+
+  const openModal = (project) => {
+    setSelectedProject(project);
+  };
+
+  const allProjects = useMemo(
+    () => PORTFOLIO_CATEGORIES.flatMap((cat) => getCategoryProjects(cat)),
+    []
+  );
+
+  const totalCount = allProjects.length;
+
+  const visibleCategories = useMemo(() => {
+    if (activeFilter === 'all') return PORTFOLIO_CATEGORIES;
+    return PORTFOLIO_CATEGORIES.filter((cat) => cat.id === activeFilter);
+  }, [activeFilter]);
+
+  const playableProjects = useMemo(
+    () => visibleCategories.flatMap((cat) => getCategoryProjects(cat)),
+    [visibleCategories]
+  );
+
+  const selectedIndex = selectedProject
+    ? playableProjects.findIndex((p) => p.id === selectedProject.id)
+    : -1;
+
+  const handleNavigate = (direction) => {
+    if (selectedIndex === -1) return;
+    const nextIndex = direction === 'next' ? selectedIndex + 1 : selectedIndex - 1;
+    if (nextIndex >= 0 && nextIndex < playableProjects.length) {
+      setSelectedProject(playableProjects[nextIndex]);
+    }
+  };
+
+  return (
+    <section
+      id="work"
+      className="relative overflow-hidden border-t border-white/[0.07] bg-[#080808] pb-24 sm:pb-32"
+    >
+      {/* Subtle Animated Scrolling Banner */}
+      <div
+        aria-hidden="true"
+        className="border-b border-white/[0.07] bg-[#0A0A0D] py-3.5"
+      >
+        <div className="animate-studio-marquee flex items-center gap-8">
+          {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
+            <span
+              key={idx}
+              className="inline-flex shrink-0 items-center gap-8 font-mono text-[11px] tracking-[0.28em] text-zinc-400 uppercase"
+            >
+              <span>{item}</span>
+              <span className="h-1.5 w-1.5 rounded-full bg-[#2979FF]" />
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <div className="studio-container pt-20 sm:pt-28">
+        {/* Oversized Editorial Heading & Category Navigation */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.65 }}
+          className="mb-16 space-y-10 border-b border-white/10 pb-12"
+        >
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div>
+              <div className="mb-4 flex items-center gap-2.5 font-mono text-xs tracking-[0.22em] text-[#5393FF] uppercase">
+                <Clapperboard className="h-3.5 w-3.5" />
+                <span>01 // SELECTED WORK</span>
+              </div>
+              <h2 className="font-display text-4xl leading-[0.94] font-extrabold tracking-tight text-white sm:text-6xl lg:text-7xl">
+                EVERY FRAME.
+                <span className="mt-1 block text-[#5393FF]">WORTH WATCHING.</span>
+              </h2>
+            </div>
+
+            <span className="font-mono text-xs tracking-[0.18em] text-zinc-300 uppercase">
+              {PORTFOLIO_CATEGORIES.length} Categories · {totalCount} Projects
+            </span>
+          </div>
+
+          {/* Clean Horizontal Category Navigation */}
+          <div
+            role="tablist"
+            aria-label="Filter portfolio categories"
+            className="no-scrollbar -mx-1 flex items-center gap-2.5 overflow-x-auto px-1 pb-1 sm:flex-wrap sm:overflow-visible"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeFilter === 'all'}
+              onClick={() => setActiveFilter('all')}
+              className={`inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-sm border px-4 py-2.5 font-mono text-xs tracking-[0.12em] uppercase transition-all ${
+                activeFilter === 'all'
+                  ? 'border-[#2979FF] bg-[#2979FF]/20 text-white shadow-[0_0_20px_rgba(41,121,255,0.2)]'
+                  : 'border-white/12 bg-white/[0.02] text-zinc-400 hover:border-white/25 hover:text-white'
+              }`}
+            >
+              <span>All Categories</span>
+              <span className="rounded-xs bg-white/10 px-1.5 py-0.5 text-[10px] text-zinc-200">
+                {totalCount}
+              </span>
+            </button>
+
+            {PORTFOLIO_CATEGORIES.map((category) => {
+              const isSelected = activeFilter === category.id;
+              const count = getCategoryProjects(category).length;
+
+              return (
+                <button
+                  key={category.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => setActiveFilter(category.id)}
+                  className={`inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-sm border px-4 py-2.5 font-mono text-xs tracking-[0.12em] uppercase transition-all ${
+                    isSelected
+                      ? 'border-[#2979FF] bg-[#2979FF]/20 text-white shadow-[0_0_20px_rgba(41,121,255,0.2)]'
+                      : 'border-white/12 bg-white/[0.02] text-zinc-400 hover:border-white/25 hover:text-white'
+                  }`}
+                >
+                  <span className="text-[#5393FF]">{category.number}</span>
+                  <span>{category.shortTitle}</span>
+                  <span
+                    className={`rounded-xs px-1.5 py-0.5 text-[10px] ${
+                      isSelected
+                        ? 'bg-[#2979FF]/35 text-white'
+                        : 'bg-white/[0.06] text-zinc-400'
+                    }`}
+                  >
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </motion.div>
+
+        {/* Category Chapters */}
+        <div className="space-y-24">
+          {visibleCategories.map((category) => {
+            const count = getCategoryProjects(category).length;
+
+            return (
+              <div key={category.id} id={category.id} className="scroll-mt-28">
+                {/* Concise Category Header */}
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.55 }}
+                  className="mb-10 flex flex-wrap items-end justify-between gap-4 border-l-2 border-[#2979FF] pl-5"
+                >
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <span className="font-mono text-xs tracking-[0.22em] text-[#5393FF] uppercase">
+                        CATEGORY {category.number}
+                      </span>
+                      <span className="rounded-sm border border-white/12 bg-white/[0.03] px-2 py-0.5 font-mono text-[10px] tracking-[0.16em] text-zinc-300 uppercase">
+                        {count} {count === 1 ? 'Video' : 'Videos'}
+                      </span>
+                    </div>
+                    <h3 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-white sm:text-4xl">
+                      {category.title}
+                    </h3>
+                  </div>
+                </motion.div>
+
+                {/* Subcategories (Category 03: 3.1 3D Event Promos & 3.2 Event Highlights) or Standard Grid */}
+                {Array.isArray(category.subcategories) ? (
+                  <div className="space-y-14">
+                    {category.subcategories.map((sub) => (
+                      <div
+                        key={sub.id}
+                        id={sub.id}
+                        className="rounded-sm border border-white/[0.08] bg-[#0B0B0E]/60 p-5 sm:p-8"
+                      >
+                        <div className="mb-8 flex flex-wrap items-end justify-between gap-3 border-b border-white/[0.07] pb-5">
+                          <div>
+                            <div className="flex items-center gap-2.5">
+                              <span className="font-mono text-xs tracking-[0.2em] text-[#5393FF] uppercase">
+                                {sub.number}
+                              </span>
+                              <span className="rounded-sm border border-[#2979FF]/30 bg-[#2979FF]/10 px-2 py-0.5 font-mono text-[10px] tracking-[0.14em] text-[#7FB0FF] uppercase">
+                                {sub.projects.length}{' '}
+                                {sub.projects.length === 1 ? 'Video' : 'Videos'}
+                              </span>
+                            </div>
+                            <h4 className="mt-1 font-display text-xl font-bold tracking-tight text-white sm:text-2xl">
+                              {sub.title}
+                            </h4>
+                          </div>
+                        </div>
+
+                        <div className={getGridClass(sub.gridType, sub.projects.length)}>
+                          {sub.projects.map((project, idx) => (
+                            <ProjectCard
+                              key={project.id}
+                              project={project}
+                              index={idx}
+                              aspect={sub.gridType}
+                              onSelect={openModal}
+                            />
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div
+                    className={getGridClass(
+                      category.gridType,
+                      category.projects.length
+                    )}
+                  >
+                    {category.projects.map((project, idx) => (
+                      <ProjectCard
+                        key={project.id}
+                        project={project}
+                        index={idx}
+                        aspect={category.gridType}
+                        onSelect={openModal}
+                      />
+                    ))}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Immersive Video Player Modal */}
+      <VideoModal
+        project={selectedProject}
+        onClose={() => openModal(null)}
+        onNavigate={handleNavigate}
+        hasPrev={selectedIndex > 0}
+        hasNext={selectedIndex >= 0 && selectedIndex < playableProjects.length - 1}
+      />
+    </section>
+  );
+}
