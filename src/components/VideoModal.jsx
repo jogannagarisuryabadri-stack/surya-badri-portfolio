@@ -1,9 +1,27 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ChevronLeft, ChevronRight, Layers, Clock } from 'lucide-react';
+import { EASE_OUT } from '../utils/motion';
+import { lockScroll, unlockScroll } from '../utils/smoothScroll';
 import CustomVideoPlayer from './CustomVideoPlayer';
 
 export default function VideoModal({ project, onClose, onNavigate, hasPrev, hasNext }) {
+  const dialogRef = useRef(null);
+  const isOpen = Boolean(project);
+
+  // Lock the page and move focus into the dialog, so keys can't drive content behind it;
+  // focus returns to whatever opened the player when it closes
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const opener = document.activeElement;
+    lockScroll();
+    dialogRef.current?.focus({ preventScroll: true });
+    return () => {
+      unlockScroll();
+      if (opener instanceof HTMLElement && opener.isConnected) opener.focus({ preventScroll: true });
+    };
+  }, [isOpen]);
+
   useEffect(() => {
     if (!project) return undefined;
 
@@ -13,10 +31,8 @@ export default function VideoModal({ project, onClose, onNavigate, hasPrev, hasN
       if (e.key === 'ArrowRight' && hasNext) onNavigate('next');
     };
 
-    document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', handleKeyDown);
     return () => {
-      document.body.style.overflow = '';
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [project, onClose, onNavigate, hasPrev, hasNext]);
@@ -25,21 +41,26 @@ export default function VideoModal({ project, onClose, onNavigate, hasPrev, hasN
     <AnimatePresence>
       {project && (
         <motion.div
+          ref={dialogRef}
           role="dialog"
           aria-modal="true"
           aria-label={project.title}
+          tabIndex={-1}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.25 }}
+          transition={{ duration: 0.3 }}
           onClick={onClose}
-          className="fixed inset-0 z-[90] flex items-center justify-center bg-black/95 sm:p-4 sm:backdrop-blur-xl lg:p-6"
+          data-native-cursor
+          data-lenis-prevent
+          className="fixed inset-0 z-[90] flex items-center justify-center bg-black/95 outline-none sm:p-4 sm:backdrop-blur-xl lg:p-6"
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.97, y: 12 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.97, y: 10 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0, scale: 0.92, y: 40, rotateX: 14 }}
+            animate={{ opacity: 1, scale: 1, y: 0, rotateX: 0 }}
+            exit={{ opacity: 0, scale: 0.95, y: 24, rotateX: 8 }}
+            transition={{ duration: 0.55, ease: EASE_OUT }}
+            style={{ transformPerspective: 1600, transformOrigin: '50% 100%' }}
             onClick={(e) => e.stopPropagation()}
             className="relative flex h-[100dvh] w-full flex-col justify-between overflow-hidden bg-[#0A0A0D] sm:h-[92vh] sm:max-w-[95vw] sm:rounded-sm sm:border sm:border-white/15 sm:shadow-2xl"
           >

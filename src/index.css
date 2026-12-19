@@ -13,15 +13,25 @@
 
 @layer base {
   html {
+    /* Gives framer-motion's scroll tracking a positioned root to measure targets against */
+    position: relative;
     background-color: #080808;
     color: #f5f5f7;
     font-family: var(--font-sans);
-    scroll-behavior: smooth;
+    /* Scroll locks (preloader, menu, modals) hide the scrollbar without shifting the layout */
+    scrollbar-gutter: stable;
   }
 
   body {
     background-color: #080808;
     overflow-x: hidden;
+  }
+}
+
+/* Native smooth scrolling is only a fallback for when the Lenis engine isn't running */
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.lenis) {
+    scroll-behavior: smooth;
   }
 }
 
@@ -73,28 +83,223 @@
   background-size: 72px 72px;
 }
 
-/* Smooth GPU-accelerated marquee ticker for Selected Work */
-@keyframes studio-marquee {
+/* ---------------------------------------------------------------------------
+   Custom cursor: hides the native pointer while the studio cursor is active,
+   except inside embedded players and other [data-native-cursor] regions
+   --------------------------------------------------------------------------- */
+html.has-custom-cursor,
+html.has-custom-cursor * {
+  cursor: none !important;
+}
+
+html.has-custom-cursor [data-native-cursor],
+html.has-custom-cursor [data-native-cursor] * {
+  cursor: auto !important;
+}
+
+html.has-custom-cursor [data-native-cursor] :is(a, button:not(:disabled), [role='button']) {
+  cursor: pointer !important;
+}
+
+html.has-custom-cursor [data-native-cursor] button:disabled {
+  cursor: not-allowed !important;
+}
+
+/* ---------------------------------------------------------------------------
+   3D card lighting, driven by TiltCard's --glare-* custom properties
+   --------------------------------------------------------------------------- */
+.tilt-glare {
+  background: radial-gradient(
+    circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgba(255, 255, 255, 0.2),
+    rgba(255, 255, 255, 0.05) 30%,
+    transparent 62%
+  );
+  opacity: var(--glare-opacity, 0);
+}
+
+.tilt-spotlight {
+  background: radial-gradient(
+    420px circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgba(41, 121, 255, 0.14),
+    transparent 60%
+  );
+  opacity: var(--glare-opacity, 0);
+}
+
+/* WebGL hero terrain fades into the page at its top and bottom edges */
+.hero-field-mask {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 82%, transparent 100%);
+}
+
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3);
+}
+
+/* End-credits wordmark in the footer */
+.footer-wordmark {
+  font-size: clamp(1.75rem, 7.8vw, 11rem);
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.16);
+  transition:
+    color 0.6s ease,
+    -webkit-text-stroke-color 0.6s ease;
+}
+
+.footer-wordmark:hover {
+  color: rgba(41, 121, 255, 0.9);
+  -webkit-text-stroke-color: transparent;
+}
+
+/* Light sweep across primary buttons on hover */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.35) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-shine:hover::after {
+  transform: translateX(120%);
+}
+
+/* A beam of light orbiting the contact panel's border */
+@property --beam-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.beam-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--beam-angle),
+    transparent 0deg 290deg,
+    rgba(41, 121, 255, 0.9) 330deg,
+    #cfe0ff 350deg,
+    transparent 360deg
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: beam-spin 7s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes beam-spin {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+
+/* Cinematic film grain over the whole page */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .grain-overlay {
+    animation: grain-shift 0.6s steps(2) infinite;
+  }
+}
+
+@keyframes grain-shift {
   0% {
-    transform: translate3d(0, 0, 0);
+    background-position: 0 0;
+  }
+  25% {
+    background-position: -48px 32px;
+  }
+  50% {
+    background-position: 60px -54px;
+  }
+  75% {
+    background-position: -24px -70px;
   }
   100% {
-    transform: translate3d(-50%, 0, 0);
+    background-position: 0 0;
   }
 }
 
-.animate-studio-marquee {
-  display: flex;
-  width: max-content;
-  animation: studio-marquee 34s linear infinite;
+/* Studio micro-loops: audio meter, timeline playhead, scroll cue */
+.meter-bar {
+  transform-origin: bottom;
+  animation: meter 1.4s ease-in-out infinite alternate;
 }
 
-.animate-studio-marquee:hover {
-  animation-play-state: paused;
+@keyframes meter {
+  from {
+    transform: scaleY(0.35);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.playhead {
+  animation: playhead 4.8s linear infinite;
+}
+
+@keyframes playhead {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.scroll-cue::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: -40%;
+  height: 40%;
+  background: #2979ff;
+  animation: scroll-cue 1.8s cubic-bezier(0.76, 0, 0.24, 1) infinite;
+}
+
+@keyframes scroll-cue {
+  to {
+    transform: translateY(350%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-studio-marquee {
+  .meter-bar,
+  .playhead,
+  .scroll-cue::after,
+  .beam-border::before {
     animation: none;
+  }
+
+  .btn-shine::after {
+    display: none;
   }
 }

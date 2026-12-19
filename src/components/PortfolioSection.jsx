@@ -2,6 +2,9 @@ import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Clapperboard } from 'lucide-react';
 import { PORTFOLIO_CATEGORIES } from '../data/portfolioData';
+import BlurReveal from './motion/BlurReveal';
+import ScrollWords from './motion/ScrollWords';
+import VelocityMarquee from './motion/VelocityMarquee';
 import ProjectCard from './ProjectCard';
 import VideoModal from './VideoModal';
 
@@ -34,6 +37,18 @@ const MARQUEE_ITEMS = [
   'GAMING & IRL',
   'MINIMAL STYLE',
 ];
+
+const FILTER_PILL_TRANSITION = { type: 'spring', stiffness: 380, damping: 32 };
+
+function FilterPill() {
+  return (
+    <motion.span
+      layoutId="portfolio-filter-pill"
+      transition={FILTER_PILL_TRANSITION}
+      className="absolute inset-0 rounded-sm bg-[#2979FF]/20 shadow-[0_0_20px_rgba(41,121,255,0.25)]"
+    />
+  );
+}
 
 export default function PortfolioSection({
   activeFilter: controlledFilter,
@@ -83,31 +98,46 @@ export default function PortfolioSection({
       id="work"
       className="relative overflow-hidden border-t border-white/[0.07] bg-[#080808] pb-24 sm:pb-32"
     >
-      {/* Subtle Animated Scrolling Banner */}
+      {/* Crossing tape bands: speed and direction follow scroll velocity */}
       <div
         aria-hidden="true"
-        className="border-b border-white/[0.07] bg-[#0A0A0D] py-3.5"
+        className="relative overflow-hidden border-b border-white/[0.07] py-12 sm:py-16"
       >
-        <div className="animate-studio-marquee flex items-center gap-8">
-          {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
-            <span
-              key={idx}
-              className="inline-flex shrink-0 items-center gap-8 font-mono text-[11px] tracking-[0.28em] text-zinc-400 uppercase"
-            >
-              <span>{item}</span>
-              <span className="h-1.5 w-1.5 rounded-full bg-[#2979FF]" />
-            </span>
-          ))}
+        <div className="absolute inset-x-[-5%] top-1/2 -translate-y-1/2 rotate-[2.5deg] border-y border-white/10 bg-[#0D0D11] py-3 sm:py-4">
+          <VelocityMarquee baseVelocity={1.6}>
+            {MARQUEE_ITEMS.map((item) => (
+              <span
+                key={item}
+                className="text-outline flex items-center gap-6 pr-6 font-display text-xl font-extrabold tracking-tight uppercase sm:text-3xl"
+              >
+                <span>{item}</span>
+                <span className="h-2 w-2 rotate-45 bg-white/20" />
+              </span>
+            ))}
+          </VelocityMarquee>
+        </div>
+
+        <div className="relative -mx-[5%] -rotate-[2deg] bg-[#2979FF] py-3 shadow-[0_24px_60px_rgba(41,121,255,0.35)] sm:py-4">
+          <VelocityMarquee baseVelocity={-2.2}>
+            {MARQUEE_ITEMS.map((item) => (
+              <span
+                key={item}
+                className="flex items-center gap-6 pr-6 font-display text-xl font-extrabold tracking-tight text-[#05070D] uppercase sm:text-3xl"
+              >
+                <span>{item}</span>
+                <span className="h-2 w-2 rotate-45 bg-[#05070D]" />
+              </span>
+            ))}
+          </VelocityMarquee>
         </div>
       </div>
 
       <div className="studio-container pt-20 sm:pt-28">
         {/* Oversized Editorial Heading & Category Navigation */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.65 }}
+        <BlurReveal
+          y={24}
+          duration={0.8}
+          amount={0.15}
           className="mb-16 space-y-10 border-b border-white/10 pb-12"
         >
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -117,8 +147,12 @@ export default function PortfolioSection({
                 <span>01 // SELECTED WORK</span>
               </div>
               <h2 className="font-display text-4xl leading-[0.94] font-extrabold tracking-tight text-white sm:text-6xl lg:text-7xl">
-                EVERY FRAME.
-                <span className="mt-1 block text-[#5393FF]">WORTH WATCHING.</span>
+                <ScrollWords as="span" text="EVERY FRAME." />
+                <ScrollWords
+                  as="span"
+                  text="WORTH WATCHING."
+                  className="mt-1 block text-[#5393FF]"
+                />
               </h2>
             </div>
 
@@ -138,14 +172,15 @@ export default function PortfolioSection({
               role="tab"
               aria-selected={activeFilter === 'all'}
               onClick={() => setActiveFilter('all')}
-              className={`inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-sm border px-4 py-2.5 font-mono text-xs tracking-[0.12em] uppercase transition-all ${
+              className={`relative inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-sm border px-4 py-2.5 font-mono text-xs tracking-[0.12em] uppercase transition-colors ${
                 activeFilter === 'all'
-                  ? 'border-[#2979FF] bg-[#2979FF]/20 text-white shadow-[0_0_20px_rgba(41,121,255,0.2)]'
+                  ? 'border-[#2979FF] text-white'
                   : 'border-white/12 bg-white/[0.02] text-zinc-400 hover:border-white/25 hover:text-white'
               }`}
             >
-              <span>All Categories</span>
-              <span className="rounded-xs bg-white/10 px-1.5 py-0.5 text-[10px] text-zinc-200">
+              {activeFilter === 'all' && <FilterPill />}
+              <span className="relative">All Categories</span>
+              <span className="relative rounded-xs bg-white/10 px-1.5 py-0.5 text-[10px] text-zinc-200">
                 {totalCount}
               </span>
             </button>
@@ -161,16 +196,17 @@ export default function PortfolioSection({
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setActiveFilter(category.id)}
-                  className={`inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-sm border px-4 py-2.5 font-mono text-xs tracking-[0.12em] uppercase transition-all ${
+                  className={`relative inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-sm border px-4 py-2.5 font-mono text-xs tracking-[0.12em] uppercase transition-colors ${
                     isSelected
-                      ? 'border-[#2979FF] bg-[#2979FF]/20 text-white shadow-[0_0_20px_rgba(41,121,255,0.2)]'
+                      ? 'border-[#2979FF] text-white'
                       : 'border-white/12 bg-white/[0.02] text-zinc-400 hover:border-white/25 hover:text-white'
                   }`}
                 >
-                  <span className="text-[#5393FF]">{category.number}</span>
-                  <span>{category.shortTitle}</span>
+                  {isSelected && <FilterPill />}
+                  <span className="relative text-[#5393FF]">{category.number}</span>
+                  <span className="relative">{category.shortTitle}</span>
                   <span
-                    className={`rounded-xs px-1.5 py-0.5 text-[10px] ${
+                    className={`relative rounded-xs px-1.5 py-0.5 text-[10px] ${
                       isSelected
                         ? 'bg-[#2979FF]/35 text-white'
                         : 'bg-white/[0.06] text-zinc-400'
@@ -182,7 +218,7 @@ export default function PortfolioSection({
               );
             })}
           </div>
-        </motion.div>
+        </BlurReveal>
 
         {/* Category Chapters */}
         <div className="space-y-24">
@@ -192,11 +228,10 @@ export default function PortfolioSection({
             return (
               <div key={category.id} id={category.id} className="scroll-mt-28">
                 {/* Concise Category Header */}
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.55 }}
+                <BlurReveal
+                  y={20}
+                  amount={0.2}
+                  duration={0.7}
                   className="mb-10 flex flex-wrap items-end justify-between gap-4 border-l-2 border-[#2979FF] pl-5"
                 >
                   <div>
@@ -212,7 +247,7 @@ export default function PortfolioSection({
                       {category.title}
                     </h3>
                   </div>
-                </motion.div>
+                </BlurReveal>
 
                 {/* Subcategories (Category 03: 3.1 3D Event Promos & 3.2 Event Highlights) or Standard Grid */}
                 {Array.isArray(category.subcategories) ? (

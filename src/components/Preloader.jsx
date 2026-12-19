@@ -1,76 +1,127 @@
 import { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { EASE_IN_OUT, EASE_OUT } from '../utils/motion';
+import { lockScroll, unlockScroll } from '../utils/smoothScroll';
 
-export default function Preloader({ onComplete }) {
-  const [frame, setFrame] = useState(0);
+const NAME = 'SURYA BADRI';
+// The curtain's trailing edge sags while it lifts, then settles flat
+const CURTAIN_CURVED = 'M0 0 L100 0 Q50 100 0 0 Z';
+const CURTAIN_FLAT = 'M0 0 L100 0 Q50 0 0 0 Z';
+const CURTAIN_EXIT = { duration: 1, ease: EASE_IN_OUT };
+
+export default function Preloader({ onFinish }) {
+  const reduceMotion = useReducedMotion();
+  const [progress, setProgress] = useState(0);
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
+    const duration = reduceMotion ? 400 : 1300;
     const start = performance.now();
-    const duration = 950; // snappy ~1s studio intro
+    let frameId = 0;
+    let timeoutId = 0;
 
-    let rafId;
     const tick = (now) => {
-      const elapsed = now - start;
-      const pct = Math.min(elapsed / duration, 1);
-      setFrame(Math.floor(pct * 24));
-      if (pct < 1) {
-        rafId = requestAnimationFrame(tick);
-      } else {
-        setTimeout(() => {
-          setVisible(false);
-          onComplete?.();
-        }, 160);
-      }
+      const pct = Math.min((now - start) / duration, 1);
+      setProgress(pct);
+      if (pct < 1) frameId = requestAnimationFrame(tick);
+      else timeoutId = window.setTimeout(() => setVisible(false), 180);
     };
 
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
-  }, [onComplete]);
+    frameId = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(frameId);
+      window.clearTimeout(timeoutId);
+    };
+  }, [reduceMotion]);
+
+  // Hold the page still while the intro plays
+  useEffect(() => {
+    if (!visible) return undefined;
+    lockScroll();
+    return unlockScroll;
+  }, [visible]);
+
+  useEffect(() => {
+    if (!visible) onFinish?.();
+  }, [visible, onFinish]);
+
+  const frame = Math.floor(progress * 24);
+  const percent = Math.round(progress * 100);
 
   return (
     <AnimatePresence>
       {visible && (
         <motion.div
-          initial={{ opacity: 1 }}
-          exit={{
-            y: '-100%',
-            transition: { duration: 0.7, ease: [0.76, 0, 0.24, 1] },
-          }}
+          key="preloader"
+          exit={{ y: '-100%', transition: CURTAIN_EXIT }}
           className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#080808] px-6"
           aria-hidden="true"
         >
-          {/* Subtle cinema frame lines */}
+          {/* Cinema frame lines */}
           <div className="pointer-events-none absolute inset-6 border border-white/[0.06] sm:inset-10" />
 
-          <div className="relative flex flex-col items-center gap-5 text-center">
+          {/* Slate metadata */}
+          <div className="absolute top-10 left-10 hidden font-mono text-[10px] tracking-[0.3em] text-zinc-600 uppercase sm:block">
+            Scene 01 // Take 01
+          </div>
+          <div className="absolute top-10 right-10 hidden items-center gap-2 font-mono text-[10px] tracking-[0.3em] text-zinc-500 uppercase sm:flex">
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-red-500" />
+            REC
+          </div>
+          <div className="absolute right-8 bottom-8 font-display text-6xl font-extrabold text-white/[0.06] tabular-nums sm:right-14 sm:bottom-12 sm:text-9xl">
+            {String(percent).padStart(3, '0')}
+          </div>
+
+          <motion.div
+            exit={{ opacity: 0, y: -60, transition: { duration: 0.5, ease: EASE_IN_OUT } }}
+            className="relative flex flex-col items-center gap-5 text-center"
+          >
             <div className="flex items-center gap-2.5 font-mono text-xs tracking-[0.3em] text-zinc-400">
               <span className="h-2 w-2 animate-pulse rounded-full bg-[#2979FF]" />
               <span>00:00:00:{String(frame).padStart(2, '0')}</span>
             </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, ease: 'easeOut' }}
+            <div
               className="font-display text-2xl font-extrabold tracking-[0.22em] text-white sm:text-4xl"
+              style={{ perspective: '600px' }}
             >
-              SURYA BADRI
-            </motion.div>
+              {[...NAME].map((char, index) => (
+                <motion.span
+                  key={index}
+                  initial={{ opacity: 0, y: '0.6em', rotateX: -90 }}
+                  animate={{ opacity: 1, y: '0em', rotateX: 0 }}
+                  transition={{ duration: 0.8, delay: 0.1 + index * 0.04, ease: EASE_OUT }}
+                  className="inline-block origin-[50%_100%]"
+                >
+                  {char === ' ' ? '\u00A0' : char}
+                </motion.span>
+              ))}
+            </div>
 
             <div className="h-[2px] w-44 overflow-hidden bg-zinc-900">
-              <motion.div
-                initial={{ scaleX: 0 }}
-                animate={{ scaleX: 1 }}
-                transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-                className="h-full origin-left bg-[#2979FF]"
+              <div
+                className="h-full origin-left bg-[#2979FF] shadow-[0_0_12px_rgba(41,121,255,0.8)]"
+                style={{ transform: `scaleX(${progress})` }}
               />
             </div>
 
             <span className="font-mono text-[10px] tracking-[0.32em] text-zinc-500 uppercase">
               Crafting Stories Through Motion
             </span>
-          </div>
+          </motion.div>
+
+          {/* Curved trailing edge of the lifting curtain */}
+          <svg
+            className="pointer-events-none absolute top-full left-0 h-[22vh] w-full"
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+          >
+            <motion.path
+              initial={{ d: CURTAIN_CURVED }}
+              exit={{ d: CURTAIN_FLAT, transition: CURTAIN_EXIT }}
+              fill="#080808"
+            />
+          </svg>
         </motion.div>
       )}
     </AnimatePresence>
